@@ -5,7 +5,16 @@ phone: "(530) 620-5191"
 telephone: "+1-530-620-5191"
 license: "1128334"
 url: "https://www.rubiconelectricinc.com"
-description: "California C-10 licensed electrical contractor, license #1128334, based in Shingle Springs, El Dorado County, CA. Residential and commercial electrical: solar service and repair, battery storage installs, remodels, generator service, and EV chargers. Enphase installer."
+description: "California C-10 licensed electrical contractor, license #1128334, based in Shingle Springs, El Dorado County, CA. Residential and commercial electrical: solar service and repair, battery storage, panel upgrades, general electrical, remodels, generator service, and EV chargers. Enphase installer."
+services:
+  - Solar service and repair
+  - Battery storage
+  - Electrical panel upgrades
+  - General electrical
+  - Remodels
+  - Generator service
+  - EV chargers
+  - Commercial solar service
 areas:
   - Shingle Springs
   - El Dorado County
