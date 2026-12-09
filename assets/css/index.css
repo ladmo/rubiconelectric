@@ -256,6 +256,10 @@ blockquote {
   margin-top: 0.5rem;
 }
 
+#commercial {
+  scroll-margin-top: 1rem;
+}
+
 .cta-row {
   display: block;
   clear: both;
