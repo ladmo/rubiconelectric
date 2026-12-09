@@ -1,27 +1,22 @@
-<header>
-  <div class="header">
-    <div class="logo">
-      <a href="index.html"><img src="assets/images/logo.png" alt="{{ site.name }} - Home"></a>
-      <span>Lic. {{ site.license }}</span>
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="logo" href="index.html">
+      <img src="assets/images/logo.png" alt="{{ site.name }} - Home">
+      <span>Lic. #{{ site.license }}</span>
+    </a>
+
+    <nav aria-label="Primary">
+      <a href="index.html" {% if page.path == "index.html" %}aria-current="page"{% endif %}>Home</a>
+      <a href="solar-service.html" {% if page.path == "solar-service.html" %}aria-current="page"{% endif %}>Solar Service</a>
+      <a href="certs-systems.html" {% if page.path == "certs-systems.html" %}aria-current="page"{% endif %}>Certs &amp; Systems</a>
+      <a href="about.html" {% if page.path == "about.html" %}aria-current="page"{% endif %}>About</a>
+      <a href="contact.html" {% if page.path == "contact.html" %}aria-current="page"{% endif %}>Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-phone" href="tel:{{ site.phone }}">{{ site.phone }}</a>
+      <a class="header-mail" href="mailto:{{ site.email }}">Email</a>
+      <a class="button" href="contact.html#request-service">Request Service</a>
     </div>
-    
-    <aside class="contact-info" vocab="https://schema.org" typeof="Organization">
-      <span class="sr-only" property="name">{{ site.name }}</span>
-      
-      <a class="button" href="tel:{{ site.phone }}" property="telephone">
-        <img role="presentation" src="assets/icons/phone.svg" alt="Phone"><span class="label">{{ site.phone }}</span>
-      </a>
-      
-      <a class="button" href="mailto:{{ site.email }}" property="email">
-        <img role="presentation" src="assets/icons/email.svg" alt="Email"><span class="label">{{ site.email }}</span>
-      </a>
-    </aside>
   </div>
-  <nav>
-    <a href="index.html" class="desktop-only">Home</a>
-    <a href="solar-service.html">Solar Service</a>
-    <a href="certs-systems.html">Certs & Systems</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </nav>
 </header>

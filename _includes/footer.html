@@ -1,3 +1,29 @@
-<footer>
-  <p>&copy; {{ site.time | date: "%Y" }} {{ site.name }}</p>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-name">{{ site.legal_name }}</p>
+      <p>California C-10 license #{{ site.license }}</p>
+      <p>Enphase installer</p>
+      <p>Locally owned in Shingle Springs, El Dorado County, CA</p>
+    </div>
+    <div class="footer-links">
+      <a href="tel:{{ site.phone }}">{{ site.phone }}</a>
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a href="contact.html#request-service">Request Service</a>
+      <a href="solar-service.html">Solar Service</a>
+      <a href="about.html">About</a>
+    </div>
+    <div>
+      <p class="footer-name">Service area</p>
+      <p>{{ site.areas | join: ", " }}.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="copyright">&copy; {{ site.time | date: "%Y" }} {{ site.name }}</p>
+  </div>
 </footer>
+
+<div class="mobile-cta">
+  <a href="tel:{{ site.phone }}">Call</a>
+  <a href="contact.html#request-service">Request Service</a>
+</div>
