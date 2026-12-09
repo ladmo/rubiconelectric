@@ -400,6 +400,23 @@ a {
   border-radius: 0.4rem;
 }
 
+.callout {
+  margin: 1.25rem 0 1.5rem;
+  padding: 1.15rem 1.25rem;
+  background: #e7f2f1;
+  border: 2px solid var(--teal);
+  border-left: 6px solid var(--rust);
+  border-radius: 0.75rem;
+}
+
+.callout h2 {
+  margin-top: 0;
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
 .pills {
   display: flex;
   flex-wrap: wrap;
@@ -415,6 +432,26 @@ a {
   border-radius: 999px;
   padding: 0.4rem 0.85rem;
   font-weight: 600;
+}
+
+.pills a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pills a:hover,
+.pills a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.all-services {
+  margin-top: 2rem;
+}
+
+.all-services h3 {
+  margin-bottom: 0.75rem;
 }
 
 .with-photo {
