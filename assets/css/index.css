@@ -214,7 +214,7 @@ a {
 
 .mega-label {
   margin: 0 0 0.55rem;
-  color: var(--brand-3);
+  color: var(--fg);
   font-size: 0.82rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -280,8 +280,8 @@ a {
   border: 0;
   border-radius: var(--radius-pill);
   padding: 0.55em 1.05em;
-  font-size: 1rem;
-  font-weight: 400;
+  font-size: 1.2rem;
+  font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
 }
@@ -331,7 +331,7 @@ a {
 
 .eyebrow {
   margin: 0 0 0.6rem;
-  color: var(--brand-3);
+  color: var(--fg);
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -670,6 +670,8 @@ a {
 
 .season-banner p {
   margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
 }
 
 .season-banner a {
@@ -853,7 +855,7 @@ blockquote {
 
 .site-footer {
   background: transparent;
-  color: var(--brand-3);
+  color: rgb(168, 196, 194);
   padding: 1.5rem 0 2rem;
 }
 
@@ -885,7 +887,7 @@ blockquote {
 
 .copyright {
   margin-top: 1.5rem;
-  color: var(--brand-3);
+  color: rgb(168, 196, 194);
   font-size: 0.9rem;
 }
 
@@ -898,13 +900,13 @@ blockquote {
   outline-offset: 2px;
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(10px);
+html.js .reveal:not(.is-in) {
+  opacity: 0.75;
+  transform: translateY(8px);
 }
 
-.reveal.is-in {
-  animation: rise 0.6s ease both;
+html.js .reveal.is-in {
+  animation: rise 0.35s ease forwards;
 }
 
 .compare {
@@ -930,7 +932,7 @@ blockquote {
 }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0.75; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
 
@@ -1071,8 +1073,8 @@ blockquote {
     min-height: 3rem;
     color: var(--fg);
     text-decoration: none;
-    font-weight: 500;
-    font-size: 1rem;
+    font-weight: 700;
+    font-size: 1.2rem;
     border-radius: var(--radius-pill);
   }
 
@@ -1095,7 +1097,8 @@ blockquote {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { animation: none; }
+  html.js .reveal,
+  html.js .reveal.is-in { opacity: 1; transform: none; animation: none; }
   .sun, .battery::after, .card { animation: none; transition: none; }
   .card:hover { transform: none; }
 }
