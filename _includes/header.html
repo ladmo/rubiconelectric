@@ -1,26 +1,50 @@
-<header>
-  <div class="header">
-    <div class="logo">
-      <a href="index.html"><img src="assets/images/logo.png" alt="{{ site.name }} - Home"></a>
-      <span>Lic. {{ site.license }}</span>
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="logo" href="index.html">
+      <img src="assets/images/logo.png" alt="{{ site.name }} - Home">
+      <span>Lic. #{{ site.license }}</span>
+    </a>
+
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+      Menu
+    </button>
+
+    <nav id="site-nav" aria-label="Primary">
+      <div class="services">
+        <button class="services-toggle" type="button" data-services-toggle aria-expanded="false" aria-controls="services-menu">
+          Services
+        </button>
+        <div class="mega" id="services-menu">
+          <div class="wrap mega-grid">
+            <div>
+              <p class="mega-label">Solar &amp; battery</p>
+              <a href="solar-service.html">Solar service &amp; repair</a>
+              <a href="solar-service.html#help">Battery storage / Powerwall</a>
+              <a href="solar-service.html#commercial">Commercial solar</a>
+            </div>
+            <div>
+              <p class="mega-label">Power &amp; panels</p>
+              <a href="panel-upgrades.html">Panel upgrades</a>
+              <a href="generator-service.html">Generator service</a>
+              <a href="ev-chargers.html">EV chargers</a>
+            </div>
+            <div>
+              <p class="mega-label">Home &amp; commercial</p>
+              <a href="general-electrical.html">General electrical</a>
+              <a href="remodels.html">Remodels &amp; contractors</a>
+              <a href="general-electrical.html#light-commercial">Light commercial</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="about.html" {% if page.path == "about.html" %}aria-current="page"{% endif %}>About</a>
+      <a href="certs-systems.html" {% if page.path == "certs-systems.html" %}aria-current="page"{% endif %}>Certs</a>
+      <a href="contact.html" {% if page.path == "contact.html" %}aria-current="page"{% endif %}>Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-phone" href="tel:{{ site.phone }}">{{ site.phone }}</a>
+      <a class="button" href="contact.html#request-service">Request Service</a>
     </div>
-    
-    <aside class="contact-info" vocab="https://schema.org" typeof="Organization">
-      <span class="sr-only" property="name">{{ site.name }}</span>
-      
-      <a class="button" href="tel:{{ site.phone }}" property="telephone">
-        <img role="presentation" src="assets/icons/phone.svg" alt="Phone"><span class="label">{{ site.phone }}</span>
-      </a>
-      
-      <a class="button" href="mailto:{{ site.email }}" property="email">
-        <img role="presentation" src="assets/icons/email.svg" alt="Email"><span class="label">{{ site.email }}</span>
-      </a>
-    </aside>
   </div>
-  <nav>
-    <a href="index.html" class="desktop-only">Home</a>
-    <a href="certs-systems.html">Certs & Systems</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </nav>
 </header>

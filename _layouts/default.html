@@ -4,7 +4,58 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="format-detection" content="telephone=no">
-  <title>{{ page.title }} - {{ site.name }}</title>
+  {% capture full_title %}{{ page.title }} - {{ site.name }}{% endcapture %}
+  {% assign full_title = full_title | strip %}
+  <title>{{ full_title | escape }}</title>
+  {% if page.description %}
+  <meta name="description" content="{{ page.description | escape }}">
+  {% endif %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ full_title | escape }}">
+  <meta property="og:description" content="{{ page.description | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:site_name" content="{{ site.legal_name | escape }}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="{{ '/assets/images/logo.png' | absolute_url }}">
+  <meta property="og:image:alt" content="{{ site.name | escape }}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["Electrician", "LocalBusiness"],
+    "@id": {{ site.url | append: "/#electrician" | jsonify }},
+    "name": {{ site.legal_name | jsonify }},
+    "alternateName": {{ site.name | jsonify }},
+    "telephone": {{ site.telephone | jsonify }},
+    "email": {{ site.email | jsonify }},
+    "url": {{ site.url | jsonify }},
+    "image": {{ "/assets/images/logo.png" | absolute_url | jsonify }},
+    "description": {{ site.description | jsonify }},
+    "areaServed": [
+      {% for area in site.areas %}
+      {
+        "@type": "{% if area == 'El Dorado County' %}AdministrativeArea{% else %}City{% endif %}",
+        "name": {{ area | jsonify }}
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Electrical services",
+      "itemListElement": [
+        {% for service in site.services %}
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": {{ service | jsonify }}
+          }
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    }
+  }
+  </script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -17,14 +68,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Zalando+Sans+SemiExpanded:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
 </head>
 <body>
-  
+  <a class="skip-link" href="#content">Skip to content</a>
   {% include header.html %}
-  
-  <main>
+  <div class="wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 48" preserveAspectRatio="none" focusable="false">
+      <path fill="rgb(92, 135, 135)" fill-opacity="0.35" d="M0 32c180 24 360-32 540-24s360 40 540 16 270-28 360-8v32H0Z"/>
+    </svg>
+  </div>
+  <main id="content">
     {{ content }}
   </main>
-  
   {% include footer.html %}
-  
+  <script src="{{ 'assets/js/site.js' | relative_url }}"></script>
 </body>
 </html>

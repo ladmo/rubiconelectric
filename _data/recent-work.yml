@@ -1,0 +1,14 @@
+# Recent work photos stay off the site until real photos are listed here.
+# To show a photo:
+# 1. Put the image file in assets/images/recent/
+# 2. Add an entry below. Delete the [] line when you add the first entry.
+# - image: panel-job.jpg
+#   alt: What the photo shows
+#   caption: Short factual caption
+# Or a before/after pair:
+# - before: panel-before.jpg
+#   before_alt: Old panel before replacement
+#   after: panel-after.jpg
+#   after_alt: New panel after replacement
+#   caption: 200 amp panel replacement
+[]
