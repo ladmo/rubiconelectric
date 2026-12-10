@@ -28,3 +28,5 @@ areas:
   - Elk Grove
   - South Lake Tahoe
   - Grass Valley
+exclude:
+  - weekly-posts
