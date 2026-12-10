@@ -1,0 +1,8 @@
+# Recent work photos stay off the site until real photos are listed here.
+# To show a photo:
+# 1. Put the image file in assets/images/recent/
+# 2. Add an entry below. Delete the [] line when you add the first entry.
+# - image: panel-job.jpg
+#   alt: What the photo shows
+#   caption: Short factual caption
+[]

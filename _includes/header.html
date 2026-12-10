@@ -5,21 +5,45 @@
       <span>Lic. #{{ site.license }}</span>
     </a>
 
-    <nav aria-label="Primary">
-      <a href="index.html" {% if page.path == "index.html" %}aria-current="page"{% endif %}>Home</a>
-      <a href="solar-service.html" {% if page.path == "solar-service.html" %}aria-current="page"{% endif %}>Solar Service</a>
-      <a href="panel-upgrades.html" {% if page.path == "panel-upgrades.html" %}aria-current="page"{% endif %}>Panel Upgrades</a>
-      <a href="general-electrical.html" {% if page.path == "general-electrical.html" %}aria-current="page"{% endif %}>General Electrical</a>
-      <a href="generator-service.html" {% if page.path == "generator-service.html" %}aria-current="page"{% endif %}>Generators</a>
-      <a href="ev-chargers.html" {% if page.path == "ev-chargers.html" %}aria-current="page"{% endif %}>EV Chargers</a>
-      <a href="certs-systems.html" {% if page.path == "certs-systems.html" %}aria-current="page"{% endif %}>Certs &amp; Systems</a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+      Menu
+    </button>
+
+    <nav id="site-nav" aria-label="Primary">
+      <div class="services">
+        <button class="services-toggle" type="button" data-services-toggle aria-expanded="false" aria-controls="services-menu">
+          Services
+        </button>
+        <div class="mega" id="services-menu">
+          <div class="wrap mega-grid">
+            <div>
+              <p class="mega-label">Solar &amp; battery</p>
+              <a href="solar-service.html">Solar service &amp; repair</a>
+              <a href="solar-service.html#help">Battery storage / Powerwall</a>
+              <a href="solar-service.html#commercial">Commercial solar</a>
+            </div>
+            <div>
+              <p class="mega-label">Power &amp; panels</p>
+              <a href="panel-upgrades.html">Panel upgrades</a>
+              <a href="generator-service.html">Generator service</a>
+              <a href="ev-chargers.html">EV chargers</a>
+            </div>
+            <div>
+              <p class="mega-label">Home &amp; commercial</p>
+              <a href="general-electrical.html">General electrical</a>
+              <a href="remodels.html">Remodels &amp; contractors</a>
+              <a href="general-electrical.html#light-commercial">Light commercial</a>
+            </div>
+          </div>
+        </div>
+      </div>
       <a href="about.html" {% if page.path == "about.html" %}aria-current="page"{% endif %}>About</a>
+      <a href="certs-systems.html" {% if page.path == "certs-systems.html" %}aria-current="page"{% endif %}>Certs</a>
       <a href="contact.html" {% if page.path == "contact.html" %}aria-current="page"{% endif %}>Contact</a>
     </nav>
 
     <div class="header-actions">
       <a class="header-phone" href="tel:{{ site.phone }}">{{ site.phone }}</a>
-      <a class="header-mail" href="mailto:{{ site.email }}">Email</a>
       <a class="button" href="contact.html#request-service">Request Service</a>
     </div>
   </div>

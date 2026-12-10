@@ -3,6 +3,13 @@ layout: default
 title: Solar & Battery Service in Shingle Springs, CA
 description: "C-10 contractor in Shingle Springs, CA. Solar and battery service, panel upgrades, general electrical, remodels, generators, and EV chargers. Lic. #1128334."
 ---
+<aside class="season-banner" id="season-banner">
+  <div class="wrap season-banner-inner">
+    <p>Fire season and PSPS shutoffs: get your <a href="generator-service.html">generator</a> or <a href="solar-service.html#help">battery backup</a> checked.</p>
+    <button type="button" id="dismiss-banner">Close</button>
+  </div>
+</aside>
+
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
@@ -72,22 +79,35 @@ description: "C-10 contractor in Shingle Springs, CA. Solar and battery service,
         <span class="card-action">See details</span>
       </a>
     </div>
-    <div class="all-services">
-      <h3>All services</h3>
-      <ul class="pills">
-        <li><a href="solar-service.html">Solar service and repair</a></li>
-        <li><a href="solar-service.html#help">Battery storage</a></li>
-        <li><a href="solar-service.html#commercial">Commercial solar</a></li>
-        <li><a href="panel-upgrades.html">Panel upgrades</a></li>
-        <li><a href="general-electrical.html">General electrical</a></li>
-        <li><a href="ev-chargers.html">EV chargers</a></li>
-        <li><a href="generator-service.html">Generator service</a></li>
-        <li><a href="remodels.html">Remodels</a></li>
-        <li><a href="general-electrical.html#light-commercial">Light commercial</a></li>
-      </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Request service</strong> online or call {{ site.phone }}.</li>
+      <li><strong>Kim reviews</strong> the request and confirms your appointment.</li>
+      <li><strong>A licensed electrician</strong> does the work.</li>
+    </ol>
+  </div>
+</section>
+
+{% if site.data.recent-work.size > 0 %}
+<section class="section">
+  <div class="wrap">
+    <h2>Recent work</h2>
+    <div class="cards">
+      {% for item in site.data.recent-work %}
+      <figure class="card">
+        <img src="assets/images/recent/{{ item.image }}" alt="{{ item.alt }}">
+        <figcaption>{{ item.caption }}</figcaption>
+      </figure>
+      {% endfor %}
     </div>
   </div>
 </section>
+{% endif %}
 
 <section class="section area">
   <div class="wrap area-grid">
@@ -96,6 +116,28 @@ description: "C-10 contractor in Shingle Springs, CA. Solar and battery service,
       <h2>Service area</h2>
       <p>We're local in Shingle Springs, El Dorado County, CA and serve the Placerville, Cameron Park, El Dorado Hills, Folsom, Rescue, Sacramento, Elk Grove, South Lake Tahoe, and Grass Valley areas.</p>
     </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap faq">
+    <h2>Common questions</h2>
+    <details>
+      <summary>Do you service systems another company installed?</summary>
+      <p>Yes. We service and repair solar and battery systems, including ones installed by another company. We are not affiliated with that installer. Details are on the <a href="solar-service.html">solar service</a> page.</p>
+    </details>
+    <details>
+      <summary>My solar installer went out of business. Can you help?</summary>
+      <p>Yes. We help owners whose installer stopped servicing the system. Details are on the <a href="solar-service.html">solar service</a> page.</p>
+    </details>
+    <details>
+      <summary>Do I need a panel upgrade for an EV charger or a battery?</summary>
+      <p>Not always. If the panel cannot support the new equipment, an upgrade may be part of the job. We look at the panel before deciding. See <a href="panel-upgrades.html">panel upgrades</a>.</p>
+    </details>
+    <details>
+      <summary>Do you pull permits?</summary>
+      <p>When a panel replacement, service change, or generator installation needs a permit, we take it through the local building department. A small repair does not always need one.</p>
+    </details>
   </div>
 </section>
 

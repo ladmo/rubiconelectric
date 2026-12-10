@@ -1,26 +1,28 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <div>
-      <p class="footer-name">{{ site.legal_name }}</p>
-      <p>California C-10 license #{{ site.license }}</p>
-      <p>Enphase installer</p>
-      <p>Locally owned in Shingle Springs, El Dorado County, CA</p>
+    <div class="footer-links">
+      <p class="footer-name">Services</p>
+      <a href="solar-service.html">Solar service</a>
+      <a href="panel-upgrades.html">Panel upgrades</a>
+      <a href="generator-service.html">Generator service</a>
+      <a href="ev-chargers.html">EV chargers</a>
+      <a href="general-electrical.html">General electrical</a>
+      <a href="remodels.html">Remodels</a>
     </div>
     <div class="footer-links">
+      <p class="footer-name">Company</p>
+      <a href="about.html">About</a>
+      <a href="certs-systems.html">Certs &amp; systems</a>
+      <a href="contact.html">Contact</a>
+      <p>California C-10 license #{{ site.license }}</p>
+      <p>Enphase installer. Locally owned in Shingle Springs.</p>
+    </div>
+    <div class="footer-links">
+      <p class="footer-name">Contact</p>
       <a href="tel:{{ site.phone }}">{{ site.phone }}</a>
       <a href="mailto:{{ site.email }}">{{ site.email }}</a>
       <a href="contact.html#request-service">Request Service</a>
-      <a href="solar-service.html">Solar Service</a>
-      <a href="panel-upgrades.html">Panel Upgrades</a>
-      <a href="general-electrical.html">General Electrical</a>
-      <a href="generator-service.html">Generator Service</a>
-      <a href="ev-chargers.html">EV Chargers</a>
-      <a href="remodels.html">Remodels</a>
-      <a href="about.html">About</a>
-    </div>
-    <div>
-      <p class="footer-name">Service area</p>
-      <p>{{ site.areas | join: ", " }}.</p>
+      <p>License #{{ site.license }}</p>
     </div>
   </div>
   <div class="wrap">
