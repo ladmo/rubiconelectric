@@ -13,6 +13,7 @@ description: "C-10 contractor in Shingle Springs, CA. Solar and battery service,
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
+      <p class="hero-accent" aria-hidden="true"><span class="sun"></span><span class="battery"></span></p>
       <p class="eyebrow">Shingle Springs, El Dorado County</p>
       <h1>Solar and battery service and repair</h1>
       <p class="lede">Rubicon Electric Inc is a California C-10 licensed electrical contractor. We service and repair solar and batteries for homes and businesses, and we handle panel upgrades, general electrical, remodels, generator service, and EV chargers.</p>
@@ -40,41 +41,49 @@ description: "C-10 contractor in Shingle Springs, CA. Solar and battery service,
     </div>
     <div class="cards">
       <a class="card" href="solar-service.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         <h3>Solar service &amp; repair</h3>
         <p>Troubleshooting, inverter and microinverter issues, monitoring, health checks, and panel cleaning.</p>
         <span class="card-action">See details</span>
       </a>
       <a class="card" href="solar-service.html#help">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M19 10h2v4h-2M6 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         <h3>Battery storage</h3>
         <p>Battery installs, backup, and service, including Tesla Powerwall warranty (RMA) replacements.</p>
         <span class="card-action">See details</span>
       </a>
       <a class="card" href="ev-chargers.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h6v10H8zM14 11h2.5a2 2 0 0 1 2 2v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 4v4M12 4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         <h3>EV chargers</h3>
         <p>Tesla Wall Connector and other Level 2 chargers, including 50 to 60 amp circuits and replacements.</p>
         <span class="card-action">See details</span>
       </a>
       <a class="card" href="generator-service.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 6 13h5l-1 8 8-12h-5l0-6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
         <h3>Generator service</h3>
         <p>We service Generac and Kohler standby generators, plus inlets, interlocks, and transfer setups for portable generators.</p>
         <span class="card-action">See details</span>
       </a>
       <a class="card" href="remodels.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
         <h3>Remodels</h3>
         <p>Rough-in and finish wiring for homeowners and for builders, including lights, switches, and canless LEDs.</p>
         <span class="card-action">See details</span>
       </a>
       <a class="card" href="solar-service.html#commercial">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V10l6-4 6 4v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 20v-4h4v4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
         <h3>Commercial solar</h3>
         <p>Inspections, troubleshooting, inverter repair, and ongoing maintenance for farms, wineries, churches, shops, offices, and other commercial properties.</p>
         <span class="card-action">See details</span>
       </a>
       <a class="card" href="panel-upgrades.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 8h3M8 12h3M13 8h3M13 12h3M8 16h8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         <h3>Panel upgrades</h3>
         <p>Main panel upgrades and replacement of older panels that many inspectors and insurers flag as a fire risk.</p>
         <span class="card-action">See details</span>
       </a>
       <a class="card" href="general-electrical.html">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 14v3M14 14v3M9 20h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         <h3>General electrical</h3>
         <p>Ceiling fans, switches, outlets, lighting, and electrical inspections for a home purchase or a safety check.</p>
         <span class="card-action">See details</span>
@@ -135,7 +144,14 @@ description: "C-10 contractor in Shingle Springs, CA. Solar and battery service,
     <div class="cards">
       {% for item in site.data.recent-work %}
       <figure class="card">
+        {% if item.before and item.after %}
+        <div class="compare">
+          <img src="assets/images/recent/{{ item.before }}" alt="{{ item.before_alt }}">
+          <img src="assets/images/recent/{{ item.after }}" alt="{{ item.after_alt }}">
+        </div>
+        {% else %}
         <img src="assets/images/recent/{{ item.image }}" alt="{{ item.alt }}">
+        {% endif %}
         <figcaption>{{ item.caption }}</figcaption>
       </figure>
       {% endfor %}

@@ -60,6 +60,22 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var blocks = document.querySelectorAll(".hero, .trust, .section, .band, .page-hero");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    blocks.forEach(function (node) { node.classList.add("is-in"); });
+  } else {
+    blocks.forEach(function (node) { node.classList.add("reveal"); });
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        seen.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+    blocks.forEach(function (node) { seen.observe(node); });
+  }
+
   if (banner && dismiss) {
     try {
       if (localStorage.getItem("rubicon-season-banner") === "off") banner.hidden = true;

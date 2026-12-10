@@ -18,3 +18,17 @@ The home page can show a Recent work section. It stays hidden until real job pho
 ```
 
 `alt` is the description a screen reader reads. `caption` is the line under the photo. Use only photos of real Rubicon work, and do not include a customer's name, address, or price.
+
+## Before and after photos
+
+To show a before photo next to an after photo, use `before` and `after` instead of `image`:
+
+```yaml
+- before: panel-before.jpg
+  before_alt: Old main panel before replacement
+  after: panel-after.jpg
+  after_alt: New 200 amp panel after replacement
+  caption: 200 amp panel replacement
+```
+
+The section stays hidden until at least one entry is in the file. Do not add stock photos.
