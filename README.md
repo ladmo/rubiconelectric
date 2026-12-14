@@ -4,11 +4,11 @@ This is the Jekyll site for rubiconelectricinc.com. It is published from the `gh
 
 ## Recent work photos
 
-The home page can show a Recent work section. It stays hidden until real job photos are added. Do not use stock photos.
+The home page shows a Recent work section when `_data/recent-work.yml` lists real job photos. Do not use stock photos.
 
-1. Save the photo in `assets/images/recent/`. Use a short file name, such as `panel-upgrade.jpg`.
-2. Open `_data/recent-work.yml`.
-3. Remove the `[]` line if it is still there.
+1. Save the photo in `assets/images/work/` as `panel-upgrade.jpg`, about 1600 pixels wide.
+2. Save an 800-pixel-wide copy as `panel-upgrade-800.jpg` in the same folder. The gallery loads that smaller file first.
+3. Open `_data/recent-work.yml`.
 4. Add one block per photo:
 
 ```yaml
@@ -21,7 +21,7 @@ The home page can show a Recent work section. It stays hidden until real job pho
 
 ## Before and after photos
 
-To show a before photo next to an after photo, use `before` and `after` instead of `image`:
+To show a before photo next to an after photo, put both files in `assets/images/work/` (each with an 800-pixel-wide copy) and use `before` and `after` instead of `image`:
 
 ```yaml
 - before: panel-before.jpg

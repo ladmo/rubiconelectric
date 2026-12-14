@@ -11,18 +11,20 @@ description: "C-10 contractor in Shingle Springs, CA. Solar and battery service,
 </aside>
 
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="hero-accent" aria-hidden="true"><span class="sun"></span><span class="battery"></span></p>
-      <p class="eyebrow">Shingle Springs, El Dorado County</p>
-      <h1>Solar and battery service and repair</h1>
-      <p class="lede">Rubicon Electric Inc is a California C-10 licensed electrical contractor. We service and repair solar and batteries for homes and businesses, and we handle panel upgrades, general electrical, remodels, generator service, and EV chargers.</p>
-      <div class="button-group">
-        <a class="button" href="contact.html#request-service">Request Service</a>
-        <a class="button button-ghost" href="tel:{{ site.phone }}">Call {{ site.phone }}</a>
+  <div class="wrap">
+    <div class="hero-banner">
+      <img class="hero-photo" src="assets/images/work/hero-solar-roof-array.jpg" srcset="assets/images/work/hero-solar-roof-array-800.jpg 800w, assets/images/work/hero-solar-roof-array.jpg 1600w" sizes="(min-width: 1152px) 1152px, 100vw" alt="Rooftop solar array, El Dorado County" width="1600" height="1200" fetchpriority="high" decoding="async">
+      <div class="hero-copy">
+        <p class="hero-accent" aria-hidden="true"><span class="sun"></span><span class="battery"></span></p>
+        <p class="eyebrow">Shingle Springs, El Dorado County</p>
+        <h1>Solar and battery service and repair</h1>
+        <p class="lede">Rubicon Electric Inc is a California C-10 licensed electrical contractor. We service and repair solar and batteries for homes and businesses, and we handle panel upgrades, general electrical, remodels, generator service, and EV chargers.</p>
+        <div class="button-group">
+          <a class="button" href="contact.html#request-service">Request Service</a>
+          <a class="button button-ghost" href="tel:{{ site.phone }}">Call {{ site.phone }}</a>
+        </div>
       </div>
     </div>
-    <img class="hero-photo" src="assets/images/solarpanels.jpg" alt="Technician inspecting rooftop solar panels">
   </div>
 </section>
 
@@ -140,17 +142,20 @@ description: "C-10 contractor in Shingle Springs, CA. Solar and battery service,
 {% if site.data.recent-work.size > 0 %}
 <section class="section">
   <div class="wrap">
-    <h2>Recent work</h2>
-    <div class="cards">
+    <div class="section-intro">
+      <h2>Recent work</h2>
+      <p>A few jobs from our team.</p>
+    </div>
+    <div class="cards work-cards">
       {% for item in site.data.recent-work %}
-      <figure class="card">
+      <figure class="card work-card">
         {% if item.before and item.after %}
         <div class="compare">
-          <img src="assets/images/recent/{{ item.before }}" alt="{{ item.before_alt }}">
-          <img src="assets/images/recent/{{ item.after }}" alt="{{ item.after_alt }}">
+          <img src="assets/images/work/{{ item.before | replace: '.jpg', '-800.jpg' }}" srcset="assets/images/work/{{ item.before | replace: '.jpg', '-800.jpg' }} 800w, assets/images/work/{{ item.before }} 1600w" sizes="(max-width: 768px) 90vw, 280px" alt="{{ item.before_alt }}" width="800" height="600" loading="lazy" decoding="async">
+          <img src="assets/images/work/{{ item.after | replace: '.jpg', '-800.jpg' }}" srcset="assets/images/work/{{ item.after | replace: '.jpg', '-800.jpg' }} 800w, assets/images/work/{{ item.after }} 1600w" sizes="(max-width: 768px) 90vw, 280px" alt="{{ item.after_alt }}" width="800" height="600" loading="lazy" decoding="async">
         </div>
-        {% else %}
-        <img src="assets/images/recent/{{ item.image }}" alt="{{ item.alt }}">
+        {% elsif item.image %}
+        <img src="assets/images/work/{{ item.image | replace: '.jpg', '-800.jpg' }}" srcset="assets/images/work/{{ item.image | replace: '.jpg', '-800.jpg' }} 800w, assets/images/work/{{ item.image }} 1600w" sizes="(max-width: 768px) 92vw, (max-width: 900px) 46vw, 280px" alt="{{ item.alt }}" width="800" height="600" loading="lazy" decoding="async">
         {% endif %}
         <figcaption>{{ item.caption }}</figcaption>
       </figure>
