@@ -1,0 +1,27 @@
+# Real job photos. The home page shows this list.
+# Add a photo in assets/images/work/ as name.jpg and name-800.jpg, then add a block here.
+# There are no before/after pairs yet. Leave before/after unused until a real pair exists.
+- image: hero-solar-roof-array.jpg
+  alt: Rooftop solar array on a house under a blue sky
+  caption: Rooftop solar array, El Dorado County
+- image: solar-tracker-pines.jpg
+  alt: Solar tracker standing among pine trees
+  caption: Solar tracker among pines
+- image: battery-inverter-install.jpg
+  alt: Battery cabinet and inverter on a garage wall
+  caption: Battery backup and inverter install
+- image: solaredge-inverters.jpg
+  alt: SolarEdge inverters mounted on an exterior wall
+  caption: SolarEdge inverters
+- image: standby-generator-install.jpg
+  alt: Standby generator on a concrete pad beside a house
+  caption: Standby generator install
+- image: generator-install-2.jpg
+  alt: Standby generator with metal conduit along the wall
+  caption: Standby generator with conduit
+- image: main-panel-upgrade.jpg
+  alt: Main service panel and meter set in a brick wall
+  caption: Main service panel upgrade
+- image: main-panel-upgrade-2.jpg
+  alt: Main service panel, meter, and solar equipment on an exterior wall
+  caption: Main service panel and solar equipment
