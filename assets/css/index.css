@@ -688,6 +688,83 @@ a { color: inherit; }
   font-size: 1.25rem;
 }
 
+.estimate {
+  margin: 2rem 0;
+  padding: 1.2rem 1rem 1.3rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.estimate h2,
+.estimate h3 { color: var(--green); }
+
+.estimate .field { margin: 0 0 1rem; }
+
+.estimate label,
+.estimate legend {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.estimate input[type="number"],
+.estimate input[type="text"],
+.estimate input[type="tel"],
+.estimate input[type="email"] {
+  width: 100%;
+  max-width: 22rem;
+  min-height: 2.7rem;
+  padding: 0.4rem 0.6rem;
+  border: 2px solid var(--green);
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+}
+
+.estimate .choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-weight: 400;
+  margin: 0.25rem 0;
+}
+
+.estimate .hint,
+.estimate .field-error {
+  margin: 0.35rem 0 0;
+  font-size: 0.98rem;
+}
+
+.estimate .field-error { color: var(--rust-deep); }
+
+.estimate-result {
+  margin-top: 1.2rem;
+  padding-top: 0.4rem;
+  border-top: 3px solid var(--rust);
+}
+
+.estimate-lines {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.estimate-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.estimate-summary {
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  border-left: 4px solid var(--rust);
+}
+
 .table-wrap {
   overflow-x: auto;
   margin: 0 0 1rem;

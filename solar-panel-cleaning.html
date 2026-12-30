@@ -11,7 +11,8 @@ description: "Solar panel cleaning in El Dorado County. Hand cleaning, a system 
       <h1>Solar panel cleaning</h1>
       <p>Spring pollen sticks to solar panels in the foothills, and the dust starts up again once the roads dry out. After fire season, there can be ash on the glass too. We've been cleaning solar panels around here for a while, on rooftops and ground mounts across El Dorado County and nearby towns. Every cleaning includes a system checkup, and we'll send you photos of what we find.</p>
       <div class="button-row">
-        <a class="button" href="contact.html">Send us the details</a>
+        <a class="button" href="#estimate">Get an estimate</a>
+        <a class="button button-ghost" href="contact.html">Send us the details</a>
         <a class="button button-ghost" href="tel:{{ site.phone }}">{{ site.phone }}</a>
       </div>
     </div>
@@ -91,6 +92,63 @@ description: "Solar panel cleaning in El Dorado County. Hand cleaning, a system 
     <p>Ground mounts include the same checkup. If you'd like us back twice a year, the second visit is 10% off.</p>
     <p>We'll give you the price before we come out.</p>
 
+    <section class="estimate" id="estimate">
+      <h2>Get a cleaning estimate</h2>
+      <p>Tell us about the roof and how to reach you. The price stays hidden until then.</p>
+      <!-- Not connected to any backend yet, owner to approve before going live. -->
+      <form id="cleaning-estimate-form" novalidate>
+        <div class="field">
+          <label for="est-panels">Number of panels</label>
+          <input id="est-panels" name="panels" type="number" min="1" step="1" required inputmode="numeric">
+          <p class="field-error" id="err-panels" hidden></p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Roof height</legend>
+          <label class="choice"><input type="radio" name="story" value="single" checked> Single-story</label>
+          <label class="choice"><input type="radio" name="story" value="two"> Two-story</label>
+        </fieldset>
+
+        <div class="field">
+          <label for="est-planes">Number of roof planes with panels</label>
+          <input id="est-planes" name="planes" type="number" min="1" step="1" value="1" required inputmode="numeric">
+          <p class="field-error" id="err-planes" hidden></p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Is any of the roof steep (steeper than 7:12)?</legend>
+          <label class="choice"><input type="radio" name="steep" value="no" checked> No</label>
+          <label class="choice"><input type="radio" name="steep" value="yes"> Yes</label>
+          <p class="hint">Not sure? Pick No, and we'll check when we see a photo.</p>
+        </fieldset>
+
+        <div class="field">
+          <label class="choice"><input id="est-second" name="second" type="checkbox"> Add a second cleaning visit later in the year (10% off the second visit)</label>
+        </div>
+
+        <div class="field">
+          <label for="est-name">Name</label>
+          <input id="est-name" name="name" type="text" autocomplete="name" required>
+          <p class="field-error" id="err-name" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="est-phone">Phone</label>
+          <input id="est-phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+
+        <div class="field">
+          <label for="est-email">Email</label>
+          <input id="est-email" name="email" type="email" autocomplete="email">
+          <p class="field-error" id="err-contact" hidden></p>
+        </div>
+
+        <button class="button" type="submit">See my estimate</button>
+      </form>
+
+      <div class="estimate-result" id="estimate-result" hidden aria-live="polite"></div>
+    </section>
+
     <h2>Common questions</h2>
     <h3>How often should solar panels be cleaned?</h3>
     <p>For most houses around here, once a year is plenty. Late spring, after pollen season, is a good time. Some people under oaks and pines, or off a dirt road, want a second cleaning near the end of summer.</p>
@@ -110,3 +168,4 @@ description: "Solar panel cleaning in El Dorado County. Hand cleaning, a system 
     <p>Rubicon Electric Inc, California C-10 license #1128334.</p>
   </div>
 </section>
+<script src="assets/js/cleaning-estimate.js"></script>
