@@ -82,7 +82,7 @@
   function bookUrl(details) {
     var params = new URLSearchParams();
     params.set("panels", String(details.panels));
-    params.set("story", details.story);
+    params.set("story", details.story === "two" ? "two" : "one");
     params.set("planes", String(details.planes));
     params.set("steep", details.steep ? "yes" : "no");
     params.set("second", details.second ? "yes" : "no");
@@ -190,7 +190,7 @@
         return;
       }
 
-      var story = form.story.value === "two" ? "two" : "single";
+      var story = form.story.value === "two" ? "two" : "one";
       var steep = form.steep.value === "yes";
       var second = form.second.checked;
       var visit = priceVisit(panels, story, planes, steep);
@@ -235,20 +235,27 @@
     var params = new URLSearchParams(window.location.search);
     var panels = wholeNumber(params.get("panels"));
     var planes = wholeNumber(params.get("planes"));
-    var total = Number(params.get("total"));
+    var total = wholeNumber(params.get("total"));
     var story = params.get("story");
-    var plan = params.get("plan") || "none";
-    var monthly = Number(params.get("monthly"));
-    if (panels && planes && Number.isInteger(total) && total > 0 && (story === "single" || story === "two") && planNames[plan]) {
+    var steep = params.get("steep");
+    var second = params.get("second");
+    var plan = params.get("plan");
+    var storyOk = story === "one" || story === "two";
+    var steepOk = steep === "yes" || steep === "no";
+    var secondOk = second === "yes" || second === "no";
+    var planOk = plan === "basic" || plan === "plus" || plan === "total" || plan === "none";
+    if (panels && planes && total && storyOk && steepOk && secondOk && planOk) {
+      var visit = priceVisit(panels, story, planes, steep === "yes");
+      var monthly = plan === "none" ? 0 : planMonthly(visit.addons)[plan];
       var text = summaryText({
         panels: panels,
         story: story,
         planes: planes,
-        steep: params.get("steep") === "yes",
-        second: params.get("second") === "yes",
+        steep: steep === "yes",
+        second: second === "yes",
         total: total,
         plan: plan,
-        monthly: Number.isInteger(monthly) ? monthly : 0
+        monthly: monthly
       });
       summary.hidden = false;
       summary.textContent = text;
