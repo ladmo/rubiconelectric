@@ -13,6 +13,7 @@ description: "Solar panel cleaning in El Dorado County. Every cleaning includes 
       <div class="button-group">
         <a class="button" href="contact.html">Send it over</a>
         <a class="button button-ghost" href="tel:{{ site.phone }}">Call {{ site.phone }}</a>
+        <a class="button button-ghost" href="#estimate">Get an estimate</a>
       </div>
     </div>
     <img src="assets/images/work/hero-solar-roof-array.jpg" srcset="assets/images/work/hero-solar-roof-array-800.jpg 800w, assets/images/work/hero-solar-roof-array.jpg 1600w" sizes="(min-width: 900px) 28rem, 100vw" alt="Rooftop solar array, El Dorado County" width="1600" height="1200">
@@ -91,6 +92,61 @@ description: "Solar panel cleaning in El Dorado County. Every cleaning includes 
     <p>Ground mounts include the same checkup. If you'd like us back twice a year, the second visit is 10% off.</p>
     <p>We'll give you the price before we come out.</p>
 
+    <h2 id="estimate">Get a cleaning estimate</h2>
+    <!-- Not connected to any backend yet, owner to approve before going live. -->
+    <form id="cleaning-estimate" class="estimate-form" novalidate onsubmit="event.preventDefault()">
+      <div class="estimate-field">
+        <label for="estimate-panels">Number of panels</label>
+        <input id="estimate-panels" name="panels" type="number" min="1" step="1" inputmode="numeric" required aria-describedby="estimate-panels-error">
+        <p class="estimate-error" id="estimate-panels-error" hidden></p>
+      </div>
+
+      <fieldset class="estimate-field">
+        <legend>Roof height</legend>
+        <label class="estimate-choice"><input type="radio" name="story" value="single" checked> Single-story</label>
+        <label class="estimate-choice"><input type="radio" name="story" value="two"> Two-story</label>
+      </fieldset>
+
+      <div class="estimate-field">
+        <label for="estimate-planes">Number of roof planes with panels</label>
+        <input id="estimate-planes" name="planes" type="number" min="1" step="1" value="1" inputmode="numeric" required aria-describedby="estimate-planes-error">
+        <p class="estimate-error" id="estimate-planes-error" hidden></p>
+      </div>
+
+      <fieldset class="estimate-field">
+        <legend>Is any of the roof steep (steeper than 7:12)?</legend>
+        <label class="estimate-choice"><input type="radio" name="steep" value="no" checked> No</label>
+        <label class="estimate-choice"><input type="radio" name="steep" value="yes"> Yes</label>
+        <p class="estimate-hint">Not sure? Pick No, and we'll check when we see a photo.</p>
+      </fieldset>
+
+      <div class="estimate-field">
+        <label class="estimate-choice"><input id="estimate-second" name="second" type="checkbox" value="yes"> Add a second cleaning visit later in the year (10% off the second visit)</label>
+      </div>
+
+      <div class="estimate-field">
+        <label for="estimate-name">Name</label>
+        <input id="estimate-name" name="name" type="text" autocomplete="name" required aria-describedby="estimate-name-error">
+        <p class="estimate-error" id="estimate-name-error" hidden></p>
+      </div>
+
+      <div class="estimate-field">
+        <label for="estimate-phone">Phone</label>
+        <input id="estimate-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="estimate-contact-error">
+      </div>
+
+      <div class="estimate-field">
+        <label for="estimate-email">Email</label>
+        <input id="estimate-email" name="email" type="email" autocomplete="email" aria-describedby="estimate-contact-error">
+        <p class="estimate-hint">Phone or email: at least one is required.</p>
+        <p class="estimate-error" id="estimate-contact-error" hidden></p>
+      </div>
+
+      <button class="button" type="submit">See my estimate</button>
+    </form>
+
+    <div id="estimate-result" class="estimate-result" hidden aria-live="polite"></div>
+
     <h2>Common questions</h2>
     <div class="faq">
       <details>
@@ -124,3 +180,4 @@ description: "Solar panel cleaning in El Dorado County. Every cleaning includes 
     <p>Rubicon Electric Inc, California C-10 license #1128334.</p>
   </div>
 </section>
+<script src="assets/js/cleaning-estimate.js"></script>

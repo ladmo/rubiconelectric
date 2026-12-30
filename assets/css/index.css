@@ -823,8 +823,135 @@ blockquote {
 #signs,
 #orphaned,
 #whats-going-on,
-#light-commercial {
-  scroll-margin-top: 6.5rem;
+#light-commercial,
+#estimate,
+#prices,
+#estimate-result {
+  scroll-margin-top: 8.5rem;
+  scroll-margin-bottom: 6.5rem;
+}
+
+.estimate-form,
+.estimate-result,
+.estimate-summary {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 1.1rem 1.15rem 1.2rem;
+  margin: 0 0 1.2rem;
+}
+
+.estimate-field {
+  margin: 0 0 1rem;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.estimate-field label,
+.estimate-field legend {
+  display: block;
+  font-weight: 600;
+  color: var(--green);
+  margin: 0 0 0.35rem;
+}
+
+.estimate-field input[type="number"],
+.estimate-field input[type="text"],
+.estimate-field input[type="tel"],
+.estimate-field input[type="email"] {
+  width: 100%;
+  max-width: 22rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 0.65rem 0.7rem;
+}
+
+.estimate-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0.35rem 0;
+}
+
+.estimate-choice input {
+  margin-top: 0.3rem;
+  accent-color: var(--teal);
+}
+
+.estimate-hint {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.estimate-error {
+  margin: 0.35rem 0 0;
+  color: var(--rust);
+  font-weight: 600;
+}
+
+.estimate-form .button {
+  width: 100%;
+  max-width: 22rem;
+  cursor: pointer;
+}
+
+.estimate-lines {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1rem;
+}
+
+.estimate-lines th,
+.estimate-lines td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.estimate-lines td:last-child,
+.estimate-lines th:last-child {
+  text-align: right;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.estimate-total td {
+  font-weight: 700;
+  color: var(--green);
+}
+
+.estimate-result .button {
+  margin-top: 0.4rem;
+}
+
+.estimate-summary {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--green);
+  font-weight: 600;
+}
+
+@media screen and (max-width: 700px) {
+  .estimate-field input[type="number"],
+  .estimate-field input[type="text"],
+  .estimate-field input[type="tel"],
+  .estimate-field input[type="email"],
+  .estimate-form .button,
+  .estimate-result .button {
+    max-width: none;
+    width: 100%;
+  }
+
+  .estimate-result {
+    margin-bottom: 5.5rem;
+  }
 }
 
 @media screen and (max-width: 980px) {
