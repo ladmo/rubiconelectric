@@ -118,7 +118,6 @@
       html += "<li>Plus Care: " + money(plans.plus) + "/mo</li>";
       html += "<li>Total Care: " + money(plans.total) + "/mo</li>";
       html += "</ul>";
-      html += "<p>This is an estimate. We'll confirm the final price when we see your system on site.</p>";
       html += '<fieldset class="estimate-field"><legend>Book this as</legend>';
       html += '<label><input type="radio" name="book-plan" value="none"' + (plan === "none" ? " checked" : "") + "> One-time cleaning</label>";
       html += '<label><input type="radio" name="book-plan" value="basic"' + (plan === "basic" ? " checked" : "") + "> Basic Care</label>";
@@ -167,14 +166,25 @@
   var summary = document.getElementById("cleaning-estimate-summary");
   if (summary) {
     var params = new URLSearchParams(window.location.search);
-    if (params.get("panels") && params.get("total")) {
-      var storyLabel = params.get("story") === "two" ? "two-story" : "single-story";
-      var steepLabel = params.get("steep") === "yes" ? "steep roof" : "not a steep roof";
-      var secondLabel = params.get("second") === "yes" ? "second visit included" : "one visit";
-      var totalNumber = Number(params.get("total"));
-      var totalLabel = Number.isFinite(totalNumber) ? money(totalNumber) : params.get("total");
-      var plan = params.get("plan") || "none";
-      summary.textContent = "Cleaning estimate: " + params.get("panels") + " panels, " + storyLabel + ", " + params.get("planes") + " roof planes, " + steepLabel + ", " + secondLabel + ", " + planLabel(plan) + ", total " + totalLabel + ".";
+    var panels = params.get("panels") || "";
+    var planes = params.get("planes") || "";
+    var story = params.get("story") || "";
+    var steep = params.get("steep") || "";
+    var second = params.get("second") || "";
+    var plan = params.get("plan") || "";
+    var total = params.get("total") || "";
+    var panelsOk = /^[1-9][0-9]*$/.test(panels);
+    var planesOk = /^[1-9][0-9]*$/.test(planes);
+    var totalOk = /^[0-9]+$/.test(total);
+    var storyOk = story === "one" || story === "two";
+    var steepOk = steep === "yes" || steep === "no";
+    var secondOk = second === "yes" || second === "no";
+    var planOk = plan === "basic" || plan === "plus" || plan === "total" || plan === "none";
+    if (panelsOk && planesOk && storyOk && steepOk && secondOk && planOk && totalOk) {
+      var storyLabel = story === "two" ? "two-story" : "single-story";
+      var steepLabel = steep === "yes" ? "steep roof" : "not a steep roof";
+      var secondLabel = second === "yes" ? "second visit included" : "one visit";
+      summary.textContent = "Cleaning estimate: " + panels + " panels, " + storyLabel + ", " + planes + " roof planes, " + steepLabel + ", " + secondLabel + ", " + planLabel(plan) + ", total " + money(Number(total)) + ".";
       summary.hidden = false;
     }
   }
