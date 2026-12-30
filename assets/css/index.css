@@ -593,6 +593,42 @@ a { color: var(--green); }
   align-items: center;
 }
 
+.service-blurb h2 { margin-bottom: 0.55rem; }
+
+.service-blurb p:last-child { margin-bottom: 0; }
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 0 0 1rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+}
+
+.price-table th,
+.price-table td {
+  border: 1px solid var(--line);
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.price-table th {
+  background: var(--green);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.price-table td:last-child {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--green);
+}
+
 .faq details {
   background: var(--white);
   border: 1px solid var(--line);
