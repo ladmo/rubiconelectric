@@ -1,30 +1,36 @@
 ---
 layout: default
 title: Solar Repair and Service
-description: "Solar and battery repair in Shingle Springs, including SolarEdge inverters, Powerwall 3, and systems whose installer is gone. C-10 license #1128334."
+description: "Solar and battery repair in Shingle Springs, including SolarEdge, Enphase, Powerwall, and systems whose installer is gone. Tesla certified, Enphase certified, SolarEdge certified. C-10 license #1128334."
 ---
 
 <header class="page-hero">
   <div class="wrap page-hero-grid">
     <div>
+      <p class="kicker">Solar and battery</p>
       <h1>Solar repair and service</h1>
-      <p>If the system is down, offline, or not making what it used to, we can come look at it. We work on SolarEdge, Enphase, APsystems, Fronius, and Tesla Powerwall for homes and businesses around El Dorado County. C-10 license #{{ site.license }}.</p>
+      <p>If the system is down, offline, or not making what it used to, we can come look at it. We work on SolarEdge, Enphase, APsystems, Fronius, and Tesla Powerwall around El Dorado County. C-10 license #{{ site.license }}.</p>
       <div class="button-group">
-        <a class="button" href="contact.html#request-service">Request Service</a>
-        <a class="button button-ghost" href="tel:{{ site.phone }}">Call {{ site.phone }}</a>
+        <a class="button" href="tel:{{ site.phone }}">Call {{ site.phone }}</a>
+        <a class="button button-ghost" href="contact.html#request-service">What's going on?</a>
       </div>
     </div>
-    <img src="assets/images/solarpanels.jpg" alt="Technician inspecting rooftop solar panels">
+    <img class="page-photo" src="assets/images/work/solaredge-inverters.jpg" srcset="assets/images/work/solaredge-inverters-800.jpg 800w, assets/images/work/solaredge-inverters.jpg 1600w" sizes="(min-width: 760px) 40vw, 92vw" alt="SolarEdge inverters mounted on an exterior wall" width="1600" height="1200">
   </div>
 </header>
+
+<section class="creds-band" aria-label="License and certifications">
+  <div class="wrap">
+    {% include credentials.html %}
+  </div>
+</section>
 
 <section class="section">
   <div class="wrap prose">
     <h2>If the installer is gone</h2>
-    <p>If the company that put the system in went out of business or stopped answering, we can still work on it. We see systems from Freedom Forever, SunPower, Sunnova, Titan Solar, and Infinity Energy.</p>
-    <p class="notice"><strong>Rubicon Electric is not affiliated with Freedom Forever, SunPower, Sunnova, Titan Solar, or Infinity Energy.</strong> We are an independent electrical contractor.</p>
+    <p>If the company that put the system in went out of business or stopped answering, we can still work on it. We are an independent electrical contractor. We are not affiliated with the company that originally installed the system.</p>
 
-    <div class="with-photo" id="help">
+    <div class="split" id="help">
       <div>
         <h2>What we fix</h2>
         <ul>
@@ -37,11 +43,12 @@ description: "Solar and battery repair in Shingle Springs, including SolarEdge i
           <li>A check of a system that has not been looked at in a while</li>
           <li>Panel cleaning</li>
         </ul>
+        <p>We are Tesla certified for Powerwall and Tesla energy work, Enphase certified, and SolarEdge certified. Fronius is a brand we service. That is not a Fronius certification.</p>
       </div>
-      <img src="assets/images/powerwall.jpg" alt="Tesla Powerwall">
+      <img class="page-photo" src="assets/images/work/battery-inverter-install.jpg" srcset="assets/images/work/battery-inverter-install-800.jpg 800w, assets/images/work/battery-inverter-install.jpg 1600w" sizes="(min-width: 760px) 40vw, 92vw" alt="Battery cabinet and inverter on a garage wall" width="1600" height="1200" loading="lazy">
     </div>
 
-    <h2>Signs your solar or battery system needs service</h2>
+    <h2>Signs the solar or battery needs a look</h2>
     <ul>
       <li>The power bill jumped, or the system is making less than it used to</li>
       <li>A red or blinking fault light, an error code, or a blank inverter screen</li>
@@ -50,7 +57,7 @@ description: "Solar and battery repair in Shingle Springs, including SolarEdge i
       <li>A solar or battery breaker keeps tripping, or the equipment buzzes or runs hot</li>
       <li>The original installer is gone and nobody has checked the system since</li>
     </ul>
-    <p>If you notice any of these, call us or send a request.</p>
+    <p>If you notice any of these, call us or send a photo of the screen.</p>
 
     <h2>Systems we service</h2>
     <ul class="pills">
@@ -63,25 +70,20 @@ description: "Solar and battery repair in Shingle Springs, including SolarEdge i
       <li>Franklin</li>
       <li>LG Chem</li>
     </ul>
+    <p>Seeing SMA, Fronius, APsystems, Franklin, or LG Chem here means we work on those systems. It is not a dealer claim.</p>
+
+    <p class="placeholder">[JOB STORY: town / problem / fix, owner to supply]</p>
 
     <section id="commercial">
       <h2>Commercial solar service</h2>
       <p>We work on solar at farms, wineries, churches, shops, and offices. That means checking the system, finding the fault, repairing the inverter, and coming back for maintenance.</p>
       <p>For tenant improvements and other light commercial electrical work, see <a href="general-electrical.html#light-commercial">general electrical</a>.</p>
-      <div class="button-group">
-        <a class="button" href="contact.html#request-service">Request Service</a>
-        <a class="button" href="tel:{{ site.phone }}">Call {{ site.phone }}</a>
-      </div>
     </section>
 
     <h2>Call or email</h2>
     <div class="button-group">
-      <a class="button" href="tel:{{ site.phone }}">
-        <img src="assets/icons/phone.svg" alt="">{{ site.phone }}
-      </a>
-      <a class="button" href="mailto:{{ site.email }}">
-        <img src="assets/icons/email.svg" alt="">{{ site.email }}
-      </a>
+      <a class="button" href="tel:{{ site.phone }}">{{ site.phone }}</a>
+      <a class="button button-ghost" href="mailto:{{ site.email }}">{{ site.email }}</a>
     </div>
   </div>
 </section>

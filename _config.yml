@@ -4,8 +4,12 @@ email: "kim@rubiconelectricinc.com"
 phone: "(530) 620-5191"
 telephone: "+1-530-620-5191"
 license: "1128334"
+street: "3558 Meder Road"
+city: "Shingle Springs"
+region: "CA"
+postal: "95682"
 url: "https://www.rubiconelectricinc.com"
-description: "C-10 electrical contractor in Shingle Springs, El Dorado County, license #1128334. Solar and battery repair, panel upgrades, generators, EV chargers, and remodel wiring. Enphase installer."
+description: "C-10 electrical contractor in Shingle Springs, El Dorado County, license #1128334. Solar and battery repair, panel upgrades, generators, EV chargers, and remodel wiring. Tesla certified, Enphase certified, and SolarEdge certified."
 services:
   - Solar service and repair
   - Battery storage

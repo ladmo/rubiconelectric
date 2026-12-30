@@ -1,18 +1,35 @@
 ---
 layout: default
 title: Certs & Systems
-description: "C-10 license #1128334 and the solar, battery, and EV systems Rubicon Electric works on. Enphase installer. Listing a brand is not a dealer claim."
+description: "C-10 license #1128334. Tesla certified, Enphase certified, and SolarEdge certified. Brands Rubicon Electric works on in Shingle Springs."
 ---
 
 <header class="page-hero">
   <div class="wrap">
-    <h1>License and systems we work on</h1>
-    <p>California C-10 license #{{ site.license }}. We are an Enphase installer. Licensed, bonded, and insured.</p>
+    <p class="kicker">License and certifications</p>
+    <h1>License, certifications, and systems we work on</h1>
+    <p>California C-10 license #{{ site.license }}. Tesla certified, Enphase certified, and SolarEdge certified. Licensed, bonded, and insured.</p>
   </div>
 </header>
 
+<section class="creds-band" aria-label="License and certifications">
+  <div class="wrap">
+    {% include credentials.html %}
+  </div>
+</section>
+
 <section class="section">
   <div class="wrap prose">
+    <h2>Certifications we hold</h2>
+    <ul>
+      <li>California C-10 electrical contractor license #{{ site.license }}</li>
+      <li>Tesla certified, for Powerwall and Tesla energy work</li>
+      <li>Enphase certified</li>
+      <li>SolarEdge certified</li>
+    </ul>
+    <p>We have completed Rehlko (Kohler) installer and warranty training. That is training, not an authorized dealer listing.</p>
+    <p>Fronius is a brand we service. A Fronius partner application is still pending, so we do not list Fronius as a certification.</p>
+
     <h2>Solar and battery storage</h2>
     <ul class="pills">
       <li>Enphase</li>
@@ -27,17 +44,17 @@ description: "C-10 license #1128334 and the solar, battery, and EV systems Rubic
       <li>LG Chem</li>
     </ul>
 
-    <h2>EV Charging</h2>
+    <h2>EV charging</h2>
     <ul class="pills">
       <li>Tesla</li>
       <li>SolarEdge</li>
     </ul>
 
-    <p>We work on these systems. Seeing a brand here does not mean we are a certified dealer for it. The one installer listing we claim is Enphase.</p>
+    <p>Tesla, Enphase, and SolarEdge are certifications we hold. Other brands on this page are systems we work on. Listing SMA, Fronius, APsystems, Franklin, Point Guard, Chint, LG Chem, or Generac is not a dealer claim.</p>
 
     <div class="button-group">
       <a class="button" href="solar-service.html">Solar service</a>
-      <a class="button" href="contact.html#request-service">Request Service</a>
+      <a class="button button-ghost" href="contact.html#request-service">What's going on?</a>
     </div>
   </div>
 </section>
