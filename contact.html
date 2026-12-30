@@ -5,27 +5,28 @@ description: "Contact Rubicon Electric in Shingle Springs, CA. Call (530) 620-51
 ---
 <header class="page-hero">
   <div class="wrap">
-    <h1>Contact</h1>
-    <p>Call, email, or send the form below. We'll get back to you to set a time.</p>
+    <p class="eyebrow">Shingle Springs</p>
+    <h1>Call, text, or send it over</h1>
+    <p>Call, text, email, or send the form. When you call or text, you reach the owner, not a call center. A photo of the equipment or the error screen helps. You'll get a call or text back the same day.</p>
     <div class="button-group">
-      <a class="button" href="tel:{{ site.phone }}">
-        <img src="assets/icons/phone.svg" alt="">{{ site.phone }}
-      </a>
-      <a class="button button-ghost" href="mailto:{{ site.email }}">
-        <img src="assets/icons/email.svg" alt="">{{ site.email }}
-      </a>
+      <a class="button" href="tel:{{ site.phone }}">{{ site.phone }}</a>
+      <a class="button button-ghost" href="mailto:{{ site.email }}">{{ site.email }}</a>
     </div>
   </div>
 </header>
 
 <section class="section" id="request-service">
-  <div class="wrap">
-    <h2>Request Service</h2>
-    <p>Tell us what is going on. We'll call you back to set a time.</p>
+  <div class="wrap request-layout">
+    <div class="request-aside">
+      <h2>Send it over</h2>
+      <p>Tell us what the system is doing. If you can, text a photo of the inverter, the generator controller, or the panel. You'll get a call or text back the same day.</p>
+      <p>{{ site.street }}<br>{{ site.city }}, {{ site.region }} {{ site.postal }}</p>
+      <p>C-10 license #{{ site.license }}</p>
+    </div>
     <div class="lead-form">
       <!--Start of Housecallpro Lead Capture code-->
       <script async src="https://online-booking.housecallpro.com/script.js?token=a85bc3d53cf04b06af5f27fe97f8c19e&orgName=Rubicon-Electric-Inc"> </script>
-      <iframe style="border: none; width: 100%; min-height: 32rem;" id="hcp-lead-iframe" src="https://book.housecallpro.com/lead-form/Rubicon-Electric-Inc/a85bc3d53cf04b06af5f27fe97f8c19e"></iframe>
+      <iframe style="border: none; width: 100%; min-height: 32rem;" id="hcp-lead-iframe" title="Service request form" src="https://book.housecallpro.com/lead-form/Rubicon-Electric-Inc/a85bc3d53cf04b06af5f27fe97f8c19e"></iframe>
       <!--End of Housecallpro Lead Capture code-->
     </div>
   </div>

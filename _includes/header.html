@@ -1,50 +1,36 @@
+<div class="desk-bar">
+  <div class="wrap desk-bar-inner">
+    <p>C-10 license #{{ site.license }} · Shingle Springs</p>
+    <p class="desk-bar-certs">Tesla certified · Enphase certified · SolarEdge certified</p>
+    <a href="tel:{{ site.phone }}">{{ site.phone }}</a>
+  </div>
+</div>
+
 <header class="site-header">
   <div class="wrap header-bar">
     <a class="logo" href="index.html">
-      <img src="assets/images/logo.png" alt="{{ site.name }} - Home">
-      <span>Lic. #{{ site.license }}</span>
+      <img src="assets/images/logo.png" alt="{{ site.name }} home">
     </a>
+
+    <div class="header-actions">
+      <a class="header-phone" href="tel:{{ site.phone }}">{{ site.phone }}</a>
+      <a class="button" href="contact.html#request-service">Send it over</a>
+    </div>
 
     <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
       Menu
     </button>
 
     <nav id="site-nav" aria-label="Primary">
-      <div class="services">
-        <button class="services-toggle" type="button" data-services-toggle aria-expanded="false" aria-controls="services-menu">
-          Services
-        </button>
-        <div class="mega" id="services-menu">
-          <div class="wrap mega-grid">
-            <div>
-              <p class="mega-label">Solar &amp; battery</p>
-              <a href="solar-service.html">Solar service &amp; repair</a>
-              <a href="solar-service.html#help">Battery storage / Powerwall</a>
-              <a href="solar-service.html#commercial">Commercial solar</a>
-            </div>
-            <div>
-              <p class="mega-label">Power &amp; panels</p>
-              <a href="panel-upgrades.html">Panel upgrades</a>
-              <a href="generator-service.html">Generator service</a>
-              <a href="ev-chargers.html">EV chargers</a>
-            </div>
-            <div>
-              <p class="mega-label">Home &amp; commercial</p>
-              <a href="general-electrical.html">General electrical</a>
-              <a href="remodels.html">Remodels &amp; contractors</a>
-              <a href="general-electrical.html#light-commercial">Light commercial</a>
-            </div>
-          </div>
-        </div>
-      </div>
+      <a href="index.html#whats-going-on" {% if page.path == "index.html" %}aria-current="page"{% endif %}>What's going on?</a>
+      <a href="solar-service.html" {% if page.path == "solar-service.html" %}aria-current="page"{% endif %}>Solar and batteries</a>
+      <a href="generator-service.html" {% if page.path == "generator-service.html" %}aria-current="page"{% endif %}>Generators</a>
+      <a href="panel-upgrades.html" {% if page.path == "panel-upgrades.html" %}aria-current="page"{% endif %}>Panels</a>
+      <a href="ev-chargers.html" {% if page.path == "ev-chargers.html" %}aria-current="page"{% endif %}>EV chargers</a>
+      <a href="general-electrical.html" {% if page.path == "general-electrical.html" or page.path == "remodels.html" %}aria-current="page"{% endif %}>Electrical</a>
       <a href="about.html" {% if page.path == "about.html" %}aria-current="page"{% endif %}>About</a>
-      <a href="certs-systems.html" {% if page.path == "certs-systems.html" %}aria-current="page"{% endif %}>Certs</a>
+      <a href="certs-systems.html" {% if page.path == "certs-systems.html" %}aria-current="page"{% endif %}>Credentials</a>
       <a href="contact.html" {% if page.path == "contact.html" %}aria-current="page"{% endif %}>Contact</a>
     </nav>
-
-    <div class="header-actions">
-      <a class="header-phone" href="tel:{{ site.phone }}">{{ site.phone }}</a>
-      <a class="button" href="contact.html#request-service">Request Service</a>
-    </div>
   </div>
 </header>
