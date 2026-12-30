@@ -135,6 +135,12 @@
     return html;
   }
 
+  function showResult(data) {
+    result.replaceChildren();
+    result.insertAdjacentHTML("beforeend", renderResult(data));
+    result.hidden = false;
+  }
+
   var form = document.getElementById("cleaning-estimate-form");
   var result = document.getElementById("estimate-result");
   if (form && result) {
@@ -146,8 +152,7 @@
         result.innerHTML = "";
         return;
       }
-      result.innerHTML = renderResult(data);
-      result.hidden = false;
+      showResult(data);
     });
 
     result.addEventListener("change", function (event) {
@@ -156,7 +161,7 @@
       if (planField) planField.value = event.target.value;
       var data = readForm(form);
       if (!data) return;
-      result.innerHTML = renderResult(data);
+      showResult(data);
     });
   }
 
@@ -171,17 +176,35 @@
     });
   });
 
+  function readInteger(value) {
+    if (typeof value !== "string" || !/^[0-9]+$/.test(value)) return null;
+    var number = Number(value);
+    if (!Number.isInteger(number)) return null;
+    return number;
+  }
+
+  function readAllowed(value, allowed) {
+    if (typeof value !== "string") return null;
+    return allowed.indexOf(value) === -1 ? null : value;
+  }
+
   var summary = document.getElementById("cleaning-estimate-summary");
   if (summary) {
     var params = new URLSearchParams(window.location.search);
-    if (params.get("panels") && params.get("total")) {
-      var story = params.get("story") === "two" ? "two-story" : "single-story";
-      var steep = params.get("steep") === "yes" ? "yes" : "no";
-      var second = params.get("second") === "yes" ? "yes" : "no";
-      var plan = params.get("plan") || "none";
+    var panels = readInteger(params.get("panels"));
+    var planes = readInteger(params.get("planes"));
+    var total = readInteger(params.get("total"));
+    var story = readAllowed(params.get("story"), ["one", "two"]);
+    var steep = readAllowed(params.get("steep"), ["yes", "no"]);
+    var second = readAllowed(params.get("second"), ["yes", "no"]);
+    var plan = readAllowed(params.get("plan"), ["basic", "plus", "total", "none"]);
+    if (panels !== null && panels >= 1 && planes !== null && planes >= 1 && total !== null && story && steep && second && plan) {
+      var storyLabel = story === "two" ? "two-story" : "single-story";
       var planLabel = plan === "basic" ? "Basic Care" : plan === "plus" ? "Plus Care" : plan === "total" ? "Total Care" : "one-time cleaning";
+      var paragraph = document.createElement("p");
+      paragraph.textContent = "Cleaning estimate: " + panels + " panels, " + storyLabel + ", " + planes + " roof plane" + (planes === 1 ? "" : "s") + ", steep roof: " + steep + ", second visit: " + second + ", " + planLabel + ". Estimated total: $" + total.toLocaleString("en-US") + ".";
+      summary.replaceChildren(paragraph);
       summary.hidden = false;
-      summary.innerHTML = "<p>Cleaning estimate: " + params.get("panels") + " panels, " + story + ", " + params.get("planes") + " roof plane" + (params.get("planes") === "1" ? "" : "s") + ", steep roof: " + steep + ", second visit: " + second + ", " + planLabel + ". Estimated total: $" + Number(params.get("total")).toLocaleString("en-US") + ".</p>";
     }
   }
 })();
