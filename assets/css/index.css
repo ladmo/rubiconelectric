@@ -519,6 +519,7 @@ a { color: inherit; }
 }
 
 .section-paper .service-index a { border-bottom-color: var(--line-dark); }
+.section-paper .service-index .care-plan-note a { border-bottom: 0; }
 
 .service-index .num {
   font-family: var(--display);
@@ -541,6 +542,13 @@ a { color: inherit; }
   font-family: var(--body);
   font-size: 1.02rem;
   opacity: 0.88;
+}
+
+.service-index .copy strong {
+  display: inline;
+  font-family: var(--body);
+  font-size: inherit;
+  font-weight: 700;
 }
 
 .service-index .go {
@@ -755,6 +763,50 @@ a { color: inherit; }
   gap: 1rem;
   padding: 0.4rem 0;
   border-bottom: 1px solid var(--line-dark);
+}
+
+.care-plans { margin: 2rem 0; }
+
+.plan-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.plan-cards article {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 1.1rem 1rem 1rem;
+  border-top: 4px solid var(--rust);
+}
+
+.plan-cards h3 { color: var(--green); margin-bottom: 0.35rem; }
+
+.plan-price {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  color: var(--green);
+}
+
+.plan-cards .button { margin-top: 0.4rem; }
+
+.plan-pick {
+  border: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.care-plan-note {
+  margin: 0.4rem 0 0.8rem 4.2rem;
+  font-size: 1rem;
+}
+
+.care-plan-note a {
+  display: inline;
+  padding: 0;
+  border: 0;
+  color: var(--green);
 }
 
 .estimate-summary {
@@ -980,9 +1032,12 @@ a { color: inherit; }
   .story,
   .area-grid,
   .footer-grid,
-  .cred-cards {
+  .cred-cards,
+  .plan-cards {
     grid-template-columns: 1fr;
   }
+
+  .care-plan-note { margin-left: 0; }
 
   .photo-grid {
     grid-template-columns: 1fr 1fr;
