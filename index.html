@@ -5,106 +5,224 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County. 
 ---
 <aside class="season-banner" id="season-banner">
   <div class="wrap season-banner-inner">
-    <p>Before fire season and the next PSPS shutoff, have your <a href="generator-service.html">generator</a> or <a href="solar-service.html#help">battery backup</a> checked.</p>
+    <p>Before fire season and the next PG&amp;E shutoff, have your <a href="generator-service.html">generator</a> or <a href="solar-service.html#help">battery backup</a> checked.</p>
     <button type="button" id="dismiss-banner">Close</button>
   </div>
 </aside>
 
-<section class="hero">
+<section class="desk-hero">
+  <div class="wrap desk-hero-grid">
+    <div>
+      <p class="eyebrow">Rubicon Electric · Shingle Springs</p>
+      <h1>What's going on?</h1>
+      <p class="lede">Pick the problem that sounds like yours. If the solar app stopped reporting, the battery sat idle in the last outage, or a breaker trips every evening, start there. When you call or text, you reach the owner, not a call center.</p>
+      <div class="button-group">
+        <a class="button" href="tel:{{ site.phone }}">Call {{ site.phone }}</a>
+        <a class="button button-ghost" href="contact.html#request-service">Send it over</a>
+      </div>
+    </div>
+    <figure>
+      <img class="hero-photo" src="assets/images/work/hero-solar-roof-array.jpg" srcset="assets/images/work/hero-solar-roof-array-800.jpg 800w, assets/images/work/hero-solar-roof-array.jpg 1600w" sizes="(min-width: 900px) 32rem, 100vw" alt="Rooftop solar array, El Dorado County" width="1600" height="1200" fetchpriority="high" decoding="async">
+      <figcaption class="hero-photo-caption">Rooftop solar array, El Dorado County</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="chooser" id="whats-going-on">
   <div class="wrap">
-    <div class="hero-banner">
-      <img class="hero-photo" src="assets/images/work/hero-solar-roof-array.jpg" srcset="assets/images/work/hero-solar-roof-array-800.jpg 800w, assets/images/work/hero-solar-roof-array.jpg 1600w" sizes="(min-width: 1152px) 1152px, 100vw" alt="Rooftop solar array, El Dorado County" width="1600" height="1200" fetchpriority="high" decoding="async">
-      <div class="hero-copy">
-        <p class="hero-accent" aria-hidden="true"><span class="sun"></span><span class="battery"></span></p>
-        <p class="eyebrow">Shingle Springs, El Dorado County</p>
-        <h1>Solar repair and service</h1>
-        <p class="lede">We're a C-10 electrical contractor in Shingle Springs. We fix solar and batteries that have quit or dropped off, and we also do panel upgrades, generators, EV chargers, and remodel wiring.</p>
-        <div class="button-group">
-          <a class="button" href="contact.html#request-service">Request Service</a>
-          <a class="button button-ghost" href="tel:{{ site.phone }}">Call {{ site.phone }}</a>
-        </div>
+    <h2>Start with the symptom</h2>
+    <ul class="chooser-list">
+      <li>
+        <a href="solar-service.html#signs">
+          <span class="chooser-num">01</span>
+          <span><strong>Solar not producing</strong><span class="hint">The bill jumped, or the system is making less than it used to.</span></span>
+          <span class="chooser-go">Solar repair</span>
+        </a>
+      </li>
+      <li>
+        <a href="solar-service.html#signs">
+          <span class="chooser-num">02</span>
+          <span><strong>Inverter showing a fault</strong><span class="hint">A red light, an error code, or a blank screen on the inverter.</span></span>
+          <span class="chooser-go">Solar repair</span>
+        </a>
+      </li>
+      <li>
+        <a href="solar-service.html#help">
+          <span class="chooser-num">03</span>
+          <span><strong>Battery not backing up</strong><span class="hint">It is not charging, it drains fast, or it did not switch over in an outage.</span></span>
+          <span class="chooser-go">Battery service</span>
+        </a>
+      </li>
+      <li>
+        <a href="generator-service.html#signs">
+          <span class="chooser-num">04</span>
+          <span><strong>Generator will not start</strong><span class="hint">The weekly exercise failed, or it quit when the power went out.</span></span>
+          <span class="chooser-go">Generator service</span>
+        </a>
+      </li>
+      <li>
+        <a href="panel-upgrades.html">
+          <span class="chooser-num">05</span>
+          <span><strong>Need a panel upgrade</strong><span class="hint">The panel is full, warm, or an inspector flagged an older brand.</span></span>
+          <span class="chooser-go">Panel upgrades</span>
+        </a>
+      </li>
+      <li>
+        <a href="ev-chargers.html">
+          <span class="chooser-num">06</span>
+          <span><strong>Want an EV charger</strong><span class="hint">A Tesla Wall Connector or another Level 2 charger at the house.</span></span>
+          <span class="chooser-go">EV chargers</span>
+        </a>
+      </li>
+      <li>
+        <a href="solar-service.html#orphaned">
+          <span class="chooser-num">07</span>
+          <span><strong>Installer went out of business</strong><span class="hint">Nobody is answering, and the system still needs someone to look at it.</span></span>
+          <span class="chooser-go">Orphaned systems</span>
+        </a>
+      </li>
+      <li>
+        <a href="general-electrical.html">
+          <span class="chooser-num">08</span>
+          <span><strong>Something else in the house</strong><span class="hint">A breaker that keeps tripping, a dead outlet, remodel wiring, or a fan.</span></span>
+          <span class="chooser-go">General electrical</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap">
+    <div class="check-card service-blurb">
+      <h2>Solar panel cleaning</h2>
+      <p><strong>Cleaning by a licensed electrician.</strong> We clean pollen, dust, ash, and bird droppings off solar panels by hand, gently and without anything that could void your warranty. Every cleaning comes with a system checkup from a licensed and insured electrical contractor, and we send you photos of anything we find. Cleaning with the checkup starts at $375. <a href="solar-panel-cleaning.html#checkup">See what the checkup covers</a></p>
+    </div>
+    <div class="check-card service-blurb care-plan-home">
+      <p>Solar Care Plans start at $29 a month: yearly cleaning, a system checkup, and priority scheduling. <a href="solar-panel-cleaning.html#care-plans">See the plans</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="cred-band" aria-label="License and certifications">
+  <div class="wrap">
+    <ul>
+      <li><strong>C-10 license #{{ site.license }}</strong> California electrical contractor</li>
+      <li><strong>Tesla certified</strong> Powerwall and Tesla energy</li>
+      <li><strong>Enphase certified</strong> Microinverters and monitoring</li>
+      <li><strong>SolarEdge certified</strong> Inverters and monitoring</li>
+    </ul>
+  </div>
+</section>
+
+<section class="orphan" id="orphaned">
+  <div class="wrap orphan-grid">
+    <div>
+      <h2>Installer gone out of business? We'll take it from here.</h2>
+      <p>If the company that put the solar or battery in is gone, the equipment is still on the wall. We can check it, find the fault, and repair it.</p>
+      <p class="notice"><strong>Rubicon Electric is not affiliated with the original installer.</strong> We are an independent electrical contractor.</p>
+      <div class="button-group">
+        <a class="button" href="solar-service.html#orphaned">What we can still do</a>
+        <a class="button button-on-dark" href="tel:{{ site.phone }}">Call {{ site.phone }}</a>
+      </div>
+    </div>
+    <img src="assets/images/work/solaredge-inverters-800.jpg" srcset="assets/images/work/solaredge-inverters-800.jpg 800w, assets/images/work/solaredge-inverters.jpg 1600w" sizes="(min-width: 900px) 28rem, 100vw" alt="SolarEdge inverters mounted on an exterior wall" width="800" height="600" loading="lazy" decoding="async">
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Signs it is time to call</h2>
+    <p class="lede">These are the things people notice at the house. A repair is often enough. Not every quiet inverter needs a new one.</p>
+    <div class="check-grid">
+      <div class="check-card">
+        <h3>Solar and battery</h3>
+        <ul class="checklist">
+          <li>The power bill jumped, or the system is making less than it used to</li>
+          <li>A red or blinking fault light, an error code, or a blank inverter screen</li>
+          <li>The monitoring app is offline, stopped reporting, or shows dead panels or microinverters</li>
+          <li>The battery is not charging, drains fast, or does not switch over in an outage</li>
+          <li>A solar or battery breaker keeps tripping, or the equipment buzzes or runs hot</li>
+          <li>The original installer is gone and nobody has checked the system since</li>
+        </ul>
+        <a class="more" href="solar-service.html#signs">Solar and battery service</a>
+      </div>
+      <div class="check-card">
+        <h3>Standby generator</h3>
+        <ul class="checklist">
+          <li>It skipped the weekly exercise, or the exercise failed</li>
+          <li>A warning light, fault code, or alert on the controller</li>
+          <li>It starts hard, runs rough, surges, or shuts down under load</li>
+          <li>The transfer switch does not switch over in an outage, or it does not switch back</li>
+          <li>The starting battery is dead or weak, or the charger shows a fault</li>
+          <li>The yearly service is overdue: oil, filters, spark plugs, or a load test</li>
+        </ul>
+        <a class="more" href="generator-service.html#signs">Generator service</a>
+      </div>
+      <div class="check-card">
+        <h3>Main panel</h3>
+        <ul class="checklist">
+          <li>The panel feels warm, or you hear buzzing from it</li>
+          <li>Scorch marks, or a burning smell at the panel</li>
+          <li>Breakers that will not trip, or that will not reset</li>
+          <li>A fuse box still serving the house</li>
+          <li>Not enough amperage for the way the house is used</li>
+        </ul>
+        <a class="more" href="panel-upgrades.html">Panel upgrades</a>
+      </div>
+      <div class="check-card">
+        <h3>House wiring</h3>
+        <ul class="checklist">
+          <li>A breaker that trips every evening</li>
+          <li>Dead outlets, or lights that flicker</li>
+          <li>A home inspector listed receptacles or GFCI corrections</li>
+          <li>Older Placerville wiring that needs a look before a remodel</li>
+        </ul>
+        <a class="more" href="general-electrical.html">General electrical</a>
       </div>
     </div>
   </div>
 </section>
 
-<ul class="trust">
-  <li>California C-10 License #{{ site.license }}</li>
-  <li>Tesla, Enphase, and SolarEdge certified</li>
-  <li>Locally owned in Shingle Springs</li>
-  <li><a href="https://www.google.com/maps/place/Rubicon+Electric/@38.574177,-120.8699349,9z/data=!4m8!3m7!1s0x6ec81c2ad252af29:0x3072969025c3ecc4!8m2!3d38.574177!4d-120.8699349!9m1!1b1!16s%2Fg%2F11y_43_d45" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 on Google</a></li>
-</ul>
+<section class="brands">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#E7F0EF">Equipment we work on</p>
+    <p class="brand-line">SolarEdge · Enphase · APsystems · Fronius · SMA · Tesla Powerwall · Franklin · LG Chem · Generac · Rehlko (Kohler)</p>
+    <p>We're certified for Tesla, Enphase, and SolarEdge, and we service many other brands too, including Fronius, APsystems, Generac, and Kohler. We've completed Rehlko (Kohler) installer and warranty training.</p>
+  </div>
+</section>
 
 <section class="section">
   <div class="wrap">
-    <div class="section-intro">
-      <h2>What we do</h2>
-      <p>A solar app that stopped reporting. A breaker that trips every evening. A generator that did not start in the last shutoff. That is the work we get called for. A repair is often enough. Not everything needs replacing.</p>
-    </div>
-    <div class="cards">
-      <a class="card" href="solar-service.html">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <h3>Solar repair</h3>
-        <p>Inverters, microinverters, monitoring that went offline, and systems that stopped producing.</p>
-        <span class="card-action">See details</span>
-      </a>
-      <a class="card" href="solar-panel-cleaning.html#checkup">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 9h18M8 5v12M13 5v12M18 5v12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        <h3>Solar panel cleaning</h3>
-        <p><strong>Cleaning by a licensed electrician.</strong> We clean pollen, dust, ash, and bird droppings off solar panels by hand, gently and without anything that could void your warranty. Every cleaning comes with a system checkup from a licensed and insured electrical contractor, and we send you photos of anything we find. Cleaning with the checkup starts at $375.</p>
-        <span class="card-action">See what the checkup covers</span>
-      </a>
-      <a class="card" href="solar-panel-cleaning.html#care-plans">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 3v4M16 3v4M4 10h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <h3>Solar Care Plans</h3>
-        <p>Solar Care Plans start at $29 a month: yearly cleaning, a system checkup, and priority scheduling.</p>
-        <span class="card-action">See the plans</span>
-      </a>
-      <a class="card" href="solar-service.html#help">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M19 10h2v4h-2M6 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <h3>Battery storage</h3>
-        <p>Battery add-ons, backup problems, and Tesla Powerwall warranty replacements.</p>
-        <span class="card-action">See details</span>
-      </a>
-      <a class="card" href="ev-chargers.html">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h6v10H8zM14 11h2.5a2 2 0 0 1 2 2v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 4v4M12 4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <h3>EV chargers</h3>
-        <p>Tesla Wall Connector and other Level 2 chargers, including 50 to 60 amp circuits and replacements.</p>
-        <span class="card-action">See details</span>
-      </a>
-      <a class="card" href="generator-service.html">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 6 13h5l-1 8 8-12h-5l0-6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-        <h3>Generator service</h3>
-        <p>Generac and Kohler standby service, plus inlets and interlocks for a portable generator.</p>
-        <span class="card-action">See details</span>
-      </a>
-      <a class="card" href="remodels.html">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        <h3>Remodels</h3>
-        <p>Rough-in and finish wiring for a homeowner or a builder, including lights, switches, and canless LEDs.</p>
-        <span class="card-action">See details</span>
-      </a>
-      <a class="card" href="solar-service.html#commercial">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V10l6-4 6 4v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 20v-4h4v4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        <h3>Commercial solar</h3>
-        <p>Inverter repair and maintenance for farms, wineries, churches, shops, and offices.</p>
-        <span class="card-action">See details</span>
-      </a>
-      <a class="card" href="panel-upgrades.html">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 8h3M8 12h3M13 8h3M13 12h3M8 16h8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <h3>Panel upgrades</h3>
-        <p>100 amp to 200 amp upgrades, and replacement of older panels inspectors often flag.</p>
-        <span class="card-action">See details</span>
-      </a>
-      <a class="card" href="general-electrical.html">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 14v3M14 14v3M9 20h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <h3>General electrical</h3>
-        <p>Fans, switches, outlets, lighting, and inspections for a home sale or a safety check.</p>
-        <span class="card-action">See details</span>
-      </a>
-    </div>
+    <h2>How a service call works</h2>
+    <ol class="steps">
+      <li>Call or text {{ site.phone }}, or send the form. When you call or text, you reach the owner, not a call center. A photo of the inverter screen, the generator controller, or the panel helps.</li>
+      <li>You'll get a call or text back the same day. We tell you what we see and what the job would take.</li>
+      <li>We come out, find the fault, and explain the estimate before we start. If a repair is enough, we say so.</li>
+      <li>If the job needs a permit, we pull it with the local building department. A small repair often does not need one.</li>
+    </ol>
   </div>
 </section>
+
+{% if site.data.recent-work.size > 0 %}
+<section class="section section-tight">
+  <div class="wrap">
+    <h2>Jobs we have photographed</h2>
+    <p class="lede">Photos from jobs our team has done.</p>
+    <div class="work-grid">
+      {% for item in site.data.recent-work %}
+      <figure class="work-card">
+        {% if item.image %}
+        <img src="assets/images/work/{{ item.image | replace: '.jpg', '-800.jpg' }}" srcset="assets/images/work/{{ item.image | replace: '.jpg', '-800.jpg' }} 800w, assets/images/work/{{ item.image }} 1600w" sizes="(max-width: 700px) 92vw, (max-width: 980px) 46vw, 16rem" alt="{{ item.alt }}" width="800" height="600" loading="lazy" decoding="async">
+        {% endif %}
+        <figcaption>{{ item.caption }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    <p class="placeholder">[JOB STORY: town / problem / fix, owner to supply]</p>
+  </div>
+</section>
+{% endif %}
 
 <section class="section" id="reviews">
   <div class="wrap">
@@ -136,55 +254,17 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County. 
         <footer>Jon N.</footer>
       </blockquote>
     </div>
-    <a class="button" href="https://www.google.com/maps/place/Rubicon+Electric/@38.574177,-120.8699349,9z/data=!4m8!3m7!1s0x6ec81c2ad252af29:0x3072969025c3ecc4!8m2!3d38.574177!4d-120.8699349!9m1!1b1!16s%2Fg%2F11y_43_d45" target="_blank" rel="noopener">Read all reviews on Google</a>
+    <p><a class="button" href="https://www.google.com/maps/place/Rubicon+Electric/@38.574177,-120.8699349,9z/data=!4m8!3m7!1s0x6ec81c2ad252af29:0x3072969025c3ecc4!8m2!3d38.574177!4d-120.8699349!9m1!1b1!16s%2Fg%2F11y_43_d45" target="_blank" rel="noopener">Read all reviews on Google</a></p>
   </div>
 </section>
-
-<section class="section">
-  <div class="wrap">
-    <h2>How it works</h2>
-    <ol class="steps">
-      <li><strong>Call or send a note.</strong> A photo of the equipment or the error screen helps.</li>
-      <li><strong>We tell you what we see</strong> and what the job would take. You'll get a call or text back the same day.</li>
-      <li><strong>We do the work</strong> and explain the estimate before we start.</li>
-    </ol>
-    <p>When you call or text, you reach the owner, not a call center. If a repair will do, we will say so.</p>
-  </div>
-</section>
-
-{% if site.data.recent-work.size > 0 %}
-<section class="section">
-  <div class="wrap">
-    <div class="section-intro">
-      <h2>Recent work</h2>
-      <p>These are photos from our own jobs, not stock pictures.</p>
-      <p>[JOB STORY: town / problem / fix, owner to supply]</p>
-    </div>
-    <div class="cards work-cards">
-      {% for item in site.data.recent-work %}
-      <figure class="card work-card">
-        {% if item.before and item.after %}
-        <div class="compare">
-          <img src="assets/images/work/{{ item.before | replace: '.jpg', '-800.jpg' }}" srcset="assets/images/work/{{ item.before | replace: '.jpg', '-800.jpg' }} 800w, assets/images/work/{{ item.before }} 1600w" sizes="(max-width: 768px) 90vw, 280px" alt="{{ item.before_alt }}" width="800" height="600" loading="lazy" decoding="async">
-          <img src="assets/images/work/{{ item.after | replace: '.jpg', '-800.jpg' }}" srcset="assets/images/work/{{ item.after | replace: '.jpg', '-800.jpg' }} 800w, assets/images/work/{{ item.after }} 1600w" sizes="(max-width: 768px) 90vw, 280px" alt="{{ item.after_alt }}" width="800" height="600" loading="lazy" decoding="async">
-        </div>
-        {% elsif item.image %}
-        <img src="assets/images/work/{{ item.image | replace: '.jpg', '-800.jpg' }}" srcset="assets/images/work/{{ item.image | replace: '.jpg', '-800.jpg' }} 800w, assets/images/work/{{ item.image }} 1600w" sizes="(max-width: 768px) 92vw, (max-width: 900px) 46vw, 280px" alt="{{ item.alt }}" width="800" height="600" loading="lazy" decoding="async">
-        {% endif %}
-        <figcaption>{{ item.caption }}</figcaption>
-      </figure>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
 
 <section class="section area">
   <div class="wrap area-grid">
     <img src="assets/images/service-area.jpg" alt="Map of the region around Sacramento, Placerville, Folsom, and Grass Valley">
     <div>
-      <h2>Service area</h2>
+      <h2>Where we work</h2>
       <p>We're based in Shingle Springs. We work around Placerville, Cameron Park, El Dorado Hills, Diamond Springs, and Folsom, and we also take calls from Rescue, Sacramento, Elk Grove, South Lake Tahoe, and Grass Valley.</p>
+      <p>A lot of this work is on wells, long trenches, and houses that sit through PG&amp;E shutoffs. If that sounds like your place, say so when you call.</p>
     </div>
   </div>
 </section>
@@ -198,7 +278,7 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County. 
     </details>
     <details>
       <summary>My solar installer went out of business. Can you help?</summary>
-      <p>Yes. If the installer is gone, we can still check the system and repair it. More on the <a href="solar-service.html">solar service</a> page.</p>
+      <p>Yes. If the installer is gone, we can still check the system and repair it. More on the <a href="solar-service.html#orphaned">solar service</a> page.</p>
     </details>
     <details>
       <summary>Do I need a panel upgrade for an EV charger or a battery?</summary>
@@ -208,16 +288,27 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County. 
       <summary>Do you pull permits?</summary>
       <p>If a panel replacement, service change, or generator install needs a permit, we pull it with the local building department. A small repair often does not need one.</p>
     </details>
+    <details>
+      <summary>Does everything need replacing?</summary>
+      <p>No. A repair is often enough. We look at the equipment and tell you what we find before we talk about swapping parts.</p>
+    </details>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap">
-    <h2>What's going on?</h2>
-    <p>Call {{ site.phone }} or send it over. A photo of the panel, the inverter screen, or the generator controller helps.</p>
-    <div class="button-group">
-      <a class="button" href="contact.html#request-service">Send it over</a>
-      <a class="button button-ghost" href="tel:{{ site.phone }}">Call {{ site.phone }}</a>
+<section class="section" id="request-service">
+  <div class="wrap request-layout">
+    <div class="request-aside">
+      <h2>What's going on?</h2>
+      <p>When you call or text, you reach the owner, not a call center. Tell us what's going on. A photo of the error screen or the equipment helps. You'll get a call or text back the same day, and we explain the estimate before any work starts.</p>
+      <p><a href="tel:{{ site.phone }}">{{ site.phone }}</a><br>
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <p>{{ site.street }}<br>{{ site.city }}, {{ site.region }} {{ site.postal }}</p>
+    </div>
+    <div class="lead-form">
+      <!--Start of Housecallpro Lead Capture code-->
+      <script async src="https://online-booking.housecallpro.com/script.js?token=a85bc3d53cf04b06af5f27fe97f8c19e&orgName=Rubicon-Electric-Inc"> </script>
+      <iframe style="border: none; width: 100%; min-height: 32rem;" id="hcp-lead-iframe" title="Service request form" src="https://book.housecallpro.com/lead-form/Rubicon-Electric-Inc/a85bc3d53cf04b06af5f27fe97f8c19e"></iframe>
+      <!--End of Housecallpro Lead Capture code-->
     </div>
   </div>
 </section>
