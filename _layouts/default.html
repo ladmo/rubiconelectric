@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="format-detection" content="telephone=no">
   {% capture full_title %}{{ page.title }} - {{ site.name }}{% endcapture %}
   {% assign full_title = full_title | strip %}
   <title>{{ full_title | escape }}</title>
@@ -17,8 +16,8 @@
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:site_name" content="{{ site.legal_name | escape }}">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="{{ '/assets/images/logo.png' | absolute_url }}">
-  <meta property="og:image:alt" content="{{ site.name | escape }}">
+  <meta property="og:image" content="{{ '/assets/images/work/hero-solar-roof-array.jpg' | absolute_url }}">
+  <meta property="og:image:alt" content="Rooftop solar array, El Dorado County">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,6 +30,14 @@
     "url": {{ site.url | jsonify }},
     "image": {{ "/assets/images/logo.png" | absolute_url | jsonify }},
     "description": {{ site.description | jsonify }},
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": {{ site.street | jsonify }},
+      "addressLocality": {{ site.city | jsonify }},
+      "addressRegion": {{ site.region | jsonify }},
+      "postalCode": {{ site.postal | jsonify }},
+      "addressCountry": "US"
+    },
     "areaServed": [
       {% for area in site.areas %}
       {
@@ -38,6 +45,29 @@
         "name": {{ area | jsonify }}
       }{% unless forloop.last %},{% endunless %}
       {% endfor %}
+    ],
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "license",
+        "name": "California C-10 Electrical Contractor",
+        "identifier": {{ site.license | jsonify }}
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "certification",
+        "name": "Tesla certified"
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "certification",
+        "name": "Enphase certified"
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "certification",
+        "name": "SolarEdge certified"
+      }
     ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
@@ -62,23 +92,19 @@
     gtag('js', new Date());
     gtag('config', 'G-T6V59ZC1NZ');
   </script>
-  <link rel="stylesheet" href="{{ 'assets/css/index.css' | relative_url }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Zalando+Sans+SemiExpanded:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/index.css">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
   {% include header.html %}
-  <div class="wave" aria-hidden="true">
-    <svg viewBox="0 0 1440 48" preserveAspectRatio="none" focusable="false">
-      <path fill="rgb(92, 135, 135)" fill-opacity="0.35" d="M0 32c180 24 360-32 540-24s360 40 540 16 270-28 360-8v32H0Z"/>
-    </svg>
-  </div>
   <main id="content">
     {{ content }}
   </main>
   {% include footer.html %}
-  <script src="{{ 'assets/js/site.js' | relative_url }}"></script>
+  <script src="assets/js/site.js"></script>
+  {% if page.path == "solar-panel-cleaning.html" or page.path == "contact.html" %}
+  <script src="assets/js/cleaning-estimate.js"></script>
+  {% endif %}
 </body>
 </html>

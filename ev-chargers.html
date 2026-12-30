@@ -1,19 +1,26 @@
 ---
 layout: default
 title: EV Chargers
-description: "Tesla Wall Connector, other Level 2 chargers, NEMA 14-50 outlets, and 50 to 60 amp circuits in Shingle Springs. C-10 license #1128334."
+description: "Tesla Wall Connector, other Level 2 chargers, NEMA 14-50 outlets, and 50 to 60 amp circuits in Shingle Springs. Tesla certified. C-10 license #1128334."
 ---
 
 <header class="page-hero">
   <div class="wrap">
+    <p class="kicker">Home charging</p>
     <h1>EV chargers</h1>
-    <p>We install and replace home EV chargers, including the Tesla Wall Connector. If the panel cannot carry the charger, we look at that before we start. C-10 license #{{ site.license }}.</p>
+    <p>We install and replace home EV chargers, including the Tesla Wall Connector. We are Tesla certified. If the panel cannot carry the charger, we look at that before we start. C-10 license #{{ site.license }}.</p>
     <div class="button-group">
-      <a class="button" href="contact.html#request-service">Request Service</a>
-      <a class="button button-ghost" href="tel:{{ site.phone }}">Call {{ site.phone }}</a>
+      <a class="button" href="tel:{{ site.phone }}">Call {{ site.phone }}</a>
+      <a class="button button-ghost" href="contact.html#request-service">What's going on?</a>
     </div>
   </div>
 </header>
+
+<section class="creds-band" aria-label="License and certifications">
+  <div class="wrap">
+    {% include credentials.html %}
+  </div>
+</section>
 
 <section class="section">
   <div class="wrap prose">
@@ -25,18 +32,18 @@ description: "Tesla Wall Connector, other Level 2 chargers, NEMA 14-50 outlets, 
       <li><strong>Charger replacements</strong></li>
       <li><strong>Tesla energy meter</strong> installs</li>
     </ul>
-    <p>We're certified for Tesla, Enphase, and SolarEdge, and we service many other brands too. If the service cannot carry the charger, a <a href="panel-upgrades.html">panel upgrade</a> may be part of the job.</p>
-    <blockquote class="review">
+    <p>We are Tesla certified. If the service cannot carry the charger, a <a href="panel-upgrades.html">panel upgrade</a> may be part of the job. We check the panel first.</p>
+    <blockquote class="quote">
       <p><span class="stars" aria-label="5 out of 5 stars">★★★★★</span></p>
       <p>Kim is in a league of his own. After getting hung up on by one company, ghosted by another, and told by a third that I'd have to wait for an estimator, reaching Kim was a breath of fresh air. He called me right back, asked for a few photos of the setup, and had my Tesla Wall Connector installed within the hour. Outstanding responsiveness, clean work, and zero runaround. I won't hesitate to call him for future electrical work</p>
       <footer>Erik L. on Google</footer>
     </blockquote>
 
-    <h2>Request service</h2>
-    <p>Call {{ site.phone }} or send a request. We'll get back to you to set a time.</p>
+    <h2>What's going on?</h2>
+    <p>Call or text {{ site.phone }}, or send a photo of the panel and where you want the charger. You'll get a call or text back the same day.</p>
     <div class="button-group">
-      <a class="button" href="contact.html#request-service">Request Service</a>
       <a class="button" href="tel:{{ site.phone }}">Call {{ site.phone }}</a>
+      <a class="button button-ghost" href="contact.html#request-service">Send it over</a>
     </div>
   </div>
 </section>

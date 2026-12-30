@@ -1,8 +1,9 @@
 ---
 layout: default
 title: Solar panel cleaning by a licensed electrician
-description: "Solar panel cleaning by a licensed electrician. C-10 license #1128334. Certified on Tesla, Enphase, and SolarEdge."
+description: "Solar panel cleaning by a licensed electrician"
 ---
+
 <header class="page-hero">
   <div class="wrap page-hero-grid">
     <div>
@@ -12,7 +13,7 @@ description: "Solar panel cleaning by a licensed electrician. C-10 license #1128
       <p>Spring pollen sticks to solar panels in the foothills, and the dust starts up again once the roads dry out. After fire season, there can be ash on the glass too. We've been cleaning solar panels around here for a while, on rooftops and ground mounts across El Dorado County and nearby towns.</p>
       <p><a href="#estimate">Get an estimate</a></p>
     </div>
-    <img src="assets/images/work/hero-solar-roof-array.jpg" alt="Rooftop solar array, El Dorado County">
+    <img class="page-photo" src="assets/images/work/hero-solar-roof-array.jpg" srcset="assets/images/work/hero-solar-roof-array-800.jpg 800w, assets/images/work/hero-solar-roof-array.jpg 1600w" sizes="(min-width: 760px) 40vw, 92vw" alt="Rooftop solar array on a house in El Dorado County" width="1600" height="1200">
   </div>
 </header>
 
@@ -49,7 +50,7 @@ description: "Solar panel cleaning by a licensed electrician. C-10 license #1128
     <p>Squirrels and birds sometimes move in under rooftop panels. If we find a nest, we can price mesh to close off the edge of the array.</p>
 
     <h2>Prices</h2>
-    <div class="price-table-wrap">
+    <div class="table-wrap">
       <table class="price-table">
         <thead>
           <tr>
@@ -88,118 +89,161 @@ description: "Solar panel cleaning by a licensed electrician. C-10 license #1128
     <p>Ground mounts include the same checkup. If you'd like us back twice a year, the second visit is 10% off.</p>
     <p>We'll give you the price before we come out.</p>
 
-    <h2 id="estimate">Get a cleaning estimate</h2>
-    <!-- Not connected to any backend yet, owner to approve before going live. -->
-    <form class="estimate-form" id="cleaning-estimate" novalidate>
-      <div class="estimate-field">
-        <label for="panels">Number of panels</label>
-        <input id="panels" name="panels" type="number" min="1" step="1" required inputmode="numeric">
-        <p class="estimate-error" id="panels-error" hidden></p>
-      </div>
-      <fieldset class="estimate-field">
-        <legend>Roof height</legend>
-        <label><input type="radio" name="story" value="one" checked> Single-story</label>
-        <label><input type="radio" name="story" value="two"> Two-story</label>
-      </fieldset>
-      <div class="estimate-field">
-        <label for="planes">Number of roof planes with panels</label>
-        <input id="planes" name="planes" type="number" min="1" step="1" value="1" required inputmode="numeric">
-        <p class="estimate-error" id="planes-error" hidden></p>
-      </div>
-      <fieldset class="estimate-field">
-        <legend>Is any of the roof steep (steeper than 7:12)?</legend>
-        <label><input type="radio" name="steep" value="no" checked> No</label>
-        <label><input type="radio" name="steep" value="yes"> Yes</label>
-        <p class="estimate-hint">Not sure? Pick No, and we'll check when we see a photo.</p>
-      </fieldset>
-      <div class="estimate-field">
-        <label class="estimate-check"><input id="second" name="second" type="checkbox"> Add a second cleaning visit later in the year (10% off the second visit)</label>
-      </div>
-      <fieldset class="estimate-field">
-        <legend>One-time cleaning or a Solar Care Plan</legend>
-        <label><input type="radio" name="plan" value="none" checked> One-time cleaning</label>
-        <label><input type="radio" name="plan" value="basic"> Basic Care</label>
-        <label><input type="radio" name="plan" value="plus"> Plus Care</label>
-        <label><input type="radio" name="plan" value="total"> Total Care</label>
-      </fieldset>
-      <div class="estimate-field">
-        <label for="estimate-name">Name</label>
-        <input id="estimate-name" name="name" type="text" autocomplete="name" required>
-        <p class="estimate-error" id="name-error" hidden></p>
-      </div>
-      <div class="estimate-field">
-        <label for="estimate-phone">Phone</label>
-        <input id="estimate-phone" name="phone" type="tel" autocomplete="tel">
-      </div>
-      <div class="estimate-field">
-        <label for="estimate-email">Email</label>
-        <input id="estimate-email" name="email" type="email" autocomplete="email">
-        <p class="estimate-error" id="contact-error" hidden></p>
-      </div>
-      <button class="button" type="submit">See my estimate</button>
-    </form>
-    <div class="estimate-result" id="estimate-result" hidden aria-live="polite"></div>
+    <section class="estimate-panel" id="estimate" aria-labelledby="estimate-heading">
+      <h2 id="estimate-heading">Get a cleaning estimate</h2>
+      <p>Tell us about the roof and we will show a cleaning estimate. This is for cleaning only.</p>
+      <!-- Not connected to any backend yet, owner to approve before going live. -->
+      <form id="cleaning-estimate-form" class="estimate-form" novalidate>
+        <div class="estimate-field">
+          <label for="estimate-panels">Number of panels</label>
+          <input id="estimate-panels" name="panels" type="number" inputmode="numeric" min="1" step="1" required>
+          <p class="estimate-error" id="estimate-panels-error" hidden></p>
+        </div>
 
-    <h2 id="care-plans">Solar Care Plans</h2>
-    <p>Every plan visit is done by a licensed C-10 electrical contractor certified on Tesla, Enphase, and SolarEdge, so the same person who cleans your panels can diagnose and fix what they find.</p>
-    <p>If you'd rather not think about it, we'll put you on a schedule.</p>
-    <div class="cards care-plans">
-      <article class="card">
-        <h3>Basic Care</h3>
-        <p>Starting at $29/mo. One cleaning and system checkup per year.</p>
-        <button class="button" type="button" data-plan="basic">Choose Basic Care</button>
-      </article>
-      <article class="card">
-        <h3>Plus Care</h3>
-        <p>Starting at $55/mo. Two cleanings and checkups per year.</p>
-        <button class="button" type="button" data-plan="plus">Choose Plus Care</button>
-      </article>
-      <article class="card">
-        <h3>Total Care</h3>
-        <p>Starting at $75/mo. Two cleanings and checkups per year, plus we keep an eye on your Enphase, SolarEdge, or Tesla monitoring and call you if production drops or a fault shows up.</p>
-        <button class="button" type="button" data-plan="total">Choose Total Care</button>
-      </article>
-    </div>
-    <h3>Every plan includes</h3>
-    <ul>
-      <li>Priority scheduling</li>
-      <li>10% off electrical and solar repairs</li>
-      <li>We waive the trip fee</li>
-      <li>A yearly photo report you can use for warranty claims or when you sell your home</li>
-    </ul>
-    <p>Prices are for systems up to 15 panels on a single-story roof with up to 2 roof planes. Larger or trickier systems cost a bit more per month, and the estimate above shows yours.</p>
+        <fieldset class="estimate-field">
+          <legend>Roof height</legend>
+          <label class="estimate-choice"><input type="radio" name="story" value="1" checked> Single-story</label>
+          <label class="estimate-choice"><input type="radio" name="story" value="2"> Two-story</label>
+        </fieldset>
+
+        <div class="estimate-field">
+          <label for="estimate-planes">Number of roof planes with panels</label>
+          <input id="estimate-planes" name="planes" type="number" inputmode="numeric" min="1" step="1" value="1" required>
+          <p class="estimate-error" id="estimate-planes-error" hidden></p>
+        </div>
+
+        <fieldset class="estimate-field">
+          <legend>Is any of the roof steep (steeper than 7:12)?</legend>
+          <label class="estimate-choice"><input type="radio" name="steep" value="no" checked> No</label>
+          <label class="estimate-choice"><input type="radio" name="steep" value="yes"> Yes</label>
+          <p class="estimate-hint">Not sure? Pick No, and we'll check when we see a photo.</p>
+        </fieldset>
+
+        <div class="estimate-field">
+          <label class="estimate-choice" for="estimate-second">
+            <input id="estimate-second" name="second" type="checkbox" value="yes">
+            Add a second cleaning visit later in the year (10% off the second visit)
+          </label>
+        </div>
+
+        <div class="estimate-field">
+          <label for="estimate-name">Name</label>
+          <input id="estimate-name" name="name" type="text" autocomplete="name" required>
+          <p class="estimate-error" id="estimate-name-error" hidden></p>
+        </div>
+
+        <div class="estimate-field">
+          <label for="estimate-phone">Phone</label>
+          <input id="estimate-phone" name="phone" type="tel" autocomplete="tel">
+          <p class="estimate-error" id="estimate-phone-error" hidden></p>
+        </div>
+
+        <div class="estimate-field">
+          <label for="estimate-email">Email</label>
+          <input id="estimate-email" name="email" type="email" autocomplete="email">
+          <p class="estimate-error" id="estimate-email-error" hidden></p>
+        </div>
+        <p class="estimate-hint">Enter a phone number or an email address. One of the two is enough.</p>
+        <p class="estimate-error" id="estimate-contact-error" hidden></p>
+
+        <button class="button" type="submit">See my estimate</button>
+      </form>
+
+      <div class="estimate-result" id="estimate-result" hidden aria-live="polite">
+        <h3>Your cleaning estimate</h3>
+        <ul class="estimate-lines" id="estimate-lines"></ul>
+        <p>This is an estimate. We'll confirm the final price when we see your system on site. Critter guards, if needed, are quoted separately.</p>
+        <p>Ground mounts or anything unusual? Text us a photo at <a href="tel:+15306205191">(530) 620-5191</a>.</p>
+
+        <div class="estimate-plans" id="estimate-plans">
+          <h3>Or join a Solar Care Plan</h3>
+          <div class="table-wrap">
+            <table class="price-table">
+              <thead>
+                <tr>
+                  <th scope="col">Plan</th>
+                  <th scope="col">Monthly</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Basic Care</td>
+                  <td id="plan-price-basic">$29/mo</td>
+                </tr>
+                <tr>
+                  <td>Plus Care</td>
+                  <td id="plan-price-plus">$55/mo</td>
+                </tr>
+                <tr>
+                  <td>Total Care</td>
+                  <td id="plan-price-total">$75/mo</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <fieldset class="estimate-field">
+            <legend>What would you like to book?</legend>
+            <label class="estimate-choice"><input type="radio" name="plan" value="none" checked> One-time cleaning</label>
+            <label class="estimate-choice"><input type="radio" name="plan" value="basic"> Basic Care</label>
+            <label class="estimate-choice"><input type="radio" name="plan" value="plus"> Plus Care</label>
+            <label class="estimate-choice"><input type="radio" name="plan" value="total"> Total Care</label>
+          </fieldset>
+        </div>
+
+        <p><a class="button" id="estimate-book" href="contact.html">Book / Request this cleaning</a></p>
+      </div>
+    </section>
+
+    <section class="care-plans" id="care-plans" aria-labelledby="care-plans-heading">
+      <h2 id="care-plans-heading">Solar Care Plans</h2>
+      <p>Every plan visit is done by a licensed C-10 electrical contractor certified on Tesla, Enphase, and SolarEdge, so the same person who cleans your panels can diagnose and fix what they find.</p>
+      <p>If you'd rather not think about it, we'll put you on a schedule.</p>
+      <div class="care-plan-grid">
+        <article class="care-plan-card">
+          <h3>Basic Care</h3>
+          <p class="care-plan-price">Starting at $29/mo</p>
+          <p>One cleaning and system checkup per year.</p>
+          <a class="button" href="#estimate" data-plan="basic">Get an estimate</a>
+        </article>
+        <article class="care-plan-card">
+          <h3>Plus Care</h3>
+          <p class="care-plan-price">Starting at $55/mo</p>
+          <p>Two cleanings and checkups per year.</p>
+          <a class="button" href="#estimate" data-plan="plus">Get an estimate</a>
+        </article>
+        <article class="care-plan-card">
+          <h3>Total Care</h3>
+          <p class="care-plan-price">Starting at $75/mo</p>
+          <p>Two cleanings and checkups per year, plus we keep an eye on your Enphase, SolarEdge, or Tesla monitoring and call you if production drops or a fault shows up.</p>
+          <a class="button" href="#estimate" data-plan="total">Get an estimate</a>
+        </article>
+      </div>
+      <h3>Every plan includes</h3>
+      <ul>
+        <li>Priority scheduling</li>
+        <li>10% off electrical and solar repairs</li>
+        <li>We waive the trip fee</li>
+        <li>A yearly photo report you can use for warranty claims or when you sell your home</li>
+      </ul>
+      <p>Prices are for systems up to 15 panels on a single-story roof with up to 2 roof planes. Larger or trickier systems cost a bit more per month, and the estimate above shows yours.</p>
+    </section>
 
     <h2>Common questions</h2>
-    <div class="faq">
-      <details>
-        <summary>How often should solar panels be cleaned?</summary>
-        <p>For most houses around here, once a year is plenty. Late spring, after pollen season, is a good time. Some people under oaks and pines, or off a dirt road, want a second cleaning near the end of summer.</p>
-      </details>
-      <details>
-        <summary>Doesn't the rain clean them?</summary>
-        <p>Winter rain takes care of a lot of loose dust. Pollen and bird droppings often stay stuck to the glass, and the panels get little rain during the summer.</p>
-      </details>
-      <details>
-        <summary>How much difference will cleaning make?</summary>
-        <p>It depends on how dirty the panels are. For ordinary dust, the change is often small. Researchers at UC San Diego found California panels lost about 7.4% of their efficiency after 145 days without rain or cleaning. Heavy pollen or bird droppings can cost more. We can't promise a set increase.</p>
-      </details>
-      <details>
-        <summary>Will cleaning affect the panel warranty?</summary>
-        <p>We follow the panel manufacturer's cleaning instructions. We clean by hand with a soft brush, and we don't use pressure washers, abrasive tools, or harsh chemicals.</p>
-      </details>
-      <details>
-        <summary>Does the checkup require access to the solar app?</summary>
-        <p>It helps. You can open the app while we're there or send us screenshots of your production history. Let us know ahead of time if the app has stopped reporting.</p>
-      </details>
-      <details>
-        <summary>Can you clean panels on any roof?</summary>
-        <p>We clean ground mounts and rooftop panels on roofs we can safely access. Send a photo of the house taken from the yard, and we'll tell you if we can do the job.</p>
-      </details>
-    </div>
+    <h3>How often should solar panels be cleaned?</h3>
+    <p>For most houses around here, once a year is plenty. Late spring, after pollen season, is a good time. Some people under oaks and pines, or off a dirt road, want a second cleaning near the end of summer.</p>
+    <h3>Doesn't the rain clean them?</h3>
+    <p>Winter rain takes care of a lot of loose dust. Pollen and bird droppings often stay stuck to the glass, and the panels get little rain during the summer.</p>
+    <h3>How much difference will cleaning make?</h3>
+    <p>It depends on how dirty the panels are. For ordinary dust, the change is often small. Researchers at UC San Diego found California panels lost about 7.4% of their efficiency after 145 days without rain or cleaning. Heavy pollen or bird droppings can cost more. We can't promise a set increase.</p>
+    <h3>Will cleaning affect the panel warranty?</h3>
+    <p>We follow the panel manufacturer's cleaning instructions. We clean by hand with a soft brush, and we don't use pressure washers, abrasive tools, or harsh chemicals.</p>
+    <h3>Does the checkup require access to the solar app?</h3>
+    <p>It helps. You can open the app while we're there or send us screenshots of your production history. Let us know ahead of time if the app has stopped reporting.</p>
+    <h3>Can you clean panels on any roof?</h3>
+    <p>We clean ground mounts and rooftop panels on roofs we can safely access. Send a photo of the house taken from the yard, and we'll tell you if we can do the job.</p>
 
     <h2>Text us a photo of your panels</h2>
     <p>Call or text <a href="tel:+15306205191">(530) 620-5191</a> with roughly how many panels you have and whether the house is one story or two. A photo taken from the yard helps. You can also <a href="contact.html">send us the details here</a>. You'll reach the owner, and we'll call or text back the same day.</p>
     <p>Rubicon Electric Inc, California C-10 license #1128334.</p>
   </div>
 </section>
-<script src="assets/js/cleaning-estimate.js"></script>
