@@ -811,6 +811,35 @@ a {
   content: "– ";
 }
 
+.price-table-wrap {
+  overflow-x: auto;
+  margin: 0 0 1rem;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--fg);
+}
+
+.price-table th,
+.price-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.price-table th {
+  font-weight: 700;
+}
+
+.price-table td:last-child,
+.price-table th:last-child {
+  white-space: nowrap;
+  width: 8.5rem;
+}
+
 .pills {
   display: flex;
   flex-wrap: wrap;
