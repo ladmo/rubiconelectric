@@ -1,102 +1,196 @@
 ---
 layout: default
-title: Solar & Battery Service in Shingle Springs, CA
-description: "C-10 contractor in Shingle Springs, CA. Solar and battery service, panel upgrades, general electrical, remodels, generators, and EV chargers. Lic. #1128334."
+title: Solar and Battery Service in Shingle Springs, CA
+description: "C-10 contractor in Shingle Springs, CA. Solar and battery service, panel upgrades, general electrical, remodels, generators, and EV chargers. Lic. #1128334. Tesla certified, Enphase certified, SolarEdge certified."
 ---
 <aside class="season-banner" id="season-banner">
   <div class="wrap season-banner-inner">
-    <p>Fire season and PSPS shutoffs: get your <a href="generator-service.html">generator</a> or <a href="solar-service.html#help">battery backup</a> checked.</p>
+    <p>Fire season and PG&amp;E shutoffs: get your <a href="generator-service.html">generator</a> or <a href="solar-service.html#help">battery backup</a> checked.</p>
     <button type="button" id="dismiss-banner">Close</button>
   </div>
 </aside>
 
 <section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">Shingle Springs, El Dorado County</p>
+    <h1>Solar and battery service in Shingle Springs</h1>
+    <p class="lede">We repair solar and batteries, including systems whose installer went out of business. When you call or text, you reach the owner, not a call center.</p>
+    <a class="hero-phone" href="tel:{{ site.phone }}">{{ site.phone }}</a>
+    <div class="button-row">
+      <a class="button" href="contact.html#request-service">What's going on?</a>
+      <a class="button button-ghost" href="solar-service.html">Solar service</a>
+    </div>
+  </div>
+  <img class="hero-photo" src="assets/images/work/hero-solar-roof-array.jpg" srcset="assets/images/work/hero-solar-roof-array-800.jpg 800w, assets/images/work/hero-solar-roof-array.jpg 1600w" sizes="(max-width: 899px) 100vw, 55vw" alt="Rooftop solar array, El Dorado County" width="1600" height="1200" fetchpriority="high" decoding="async">
+</section>
+
+<section class="creds" aria-label="License and certifications">
   <div class="wrap">
-    <div class="hero-banner">
-      <img class="hero-photo" src="assets/images/work/hero-solar-roof-array.jpg" srcset="assets/images/work/hero-solar-roof-array-800.jpg 800w, assets/images/work/hero-solar-roof-array.jpg 1600w" sizes="(min-width: 1152px) 1152px, 100vw" alt="Rooftop solar array, El Dorado County" width="1600" height="1200" fetchpriority="high" decoding="async">
-      <div class="hero-copy">
-        <p class="hero-accent" aria-hidden="true"><span class="sun"></span><span class="battery"></span></p>
-        <p class="eyebrow">Shingle Springs, El Dorado County</p>
-        <h1>Solar and battery service and repair</h1>
-        <p class="lede">Rubicon Electric Inc is a California C-10 licensed electrical contractor. We service and repair solar and batteries for homes and businesses, and we handle panel upgrades, general electrical, remodels, generator service, and EV chargers.</p>
-        <div class="button-group">
-          <a class="button" href="contact.html#request-service">Request Service</a>
-          <a class="button button-ghost" href="tel:{{ site.phone }}">Call {{ site.phone }}</a>
-        </div>
-      </div>
+    <ul class="creds-list">
+      <li>C-10 license #{{ site.license }}</li>
+      <li><a href="certs-systems.html">Tesla certified</a></li>
+      <li><a href="certs-systems.html">Enphase certified</a></li>
+      <li><a href="certs-systems.html">SolarEdge certified</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Jobs from our own work</h2>
+      <p>Every photo here is from a Rubicon job. Panels, inverters, batteries, generators, and arrays we actually worked on.</p>
+    </div>
+    <div class="photo-grid">
+      {% for item in site.data.recent-work %}
+      <figure>
+        <img src="assets/images/work/{{ item.image | replace: '.jpg', '-800.jpg' }}" srcset="assets/images/work/{{ item.image | replace: '.jpg', '-800.jpg' }} 800w, assets/images/work/{{ item.image }} 1600w" sizes="(max-width: 640px) 100vw, (max-width: 899px) 50vw, 40vw" alt="{{ item.alt }}" width="800" height="600" decoding="async">
+        <figcaption>{{ item.caption }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    <p class="photo-note">A map of local jobs can go here once we have towns we can share. [LOCAL PROJECT MAP: owner to supply towns for jobs already photographed]</p>
+  </div>
+</section>
+
+<section class="section section-paper" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What we work on</h2>
+      <p>Solar and battery service is the main work. The rest of the electrical is still on the truck.</p>
+    </div>
+    <ol class="service-index">
+      <li>
+        <a href="solar-service.html">
+          <span class="num">01</span>
+          <span>
+            <strong>Solar service and repair</strong>
+            <span class="copy">The app stopped reporting. An inverter is dark. Production dropped and nobody has looked at it.</span>
+          </span>
+          <span class="go">Open</span>
+        </a>
+      </li>
+      <li>
+        <a href="solar-service.html#help">
+          <span class="num">02</span>
+          <span>
+            <strong>Battery storage</strong>
+            <span class="copy">Backup that did not switch over, a Powerwall warranty replacement, or a battery add-on.</span>
+          </span>
+          <span class="go">Open</span>
+        </a>
+      </li>
+      <li>
+        <a href="solar-service.html#orphaned">
+          <span class="num">03</span>
+          <span>
+            <strong>Orphaned systems</strong>
+            <span class="copy">The installer closed or stopped answering. We can take the system from there.</span>
+          </span>
+          <span class="go">Open</span>
+        </a>
+      </li>
+      <li>
+        <a href="panel-upgrades.html">
+          <span class="num">04</span>
+          <span>
+            <strong>Panel upgrades</strong>
+            <span class="copy">Older panels that inspectors flag, and service that is too small for the house now.</span>
+          </span>
+          <span class="go">Open</span>
+        </a>
+      </li>
+      <li>
+        <a href="generator-service.html">
+          <span class="num">05</span>
+          <span>
+            <strong>Generator service</strong>
+            <span class="copy">Standby units that missed the weekly run, plus inlets for a portable generator.</span>
+          </span>
+          <span class="go">Open</span>
+        </a>
+      </li>
+      <li>
+        <a href="ev-chargers.html">
+          <span class="num">06</span>
+          <span>
+            <strong>EV chargers</strong>
+            <span class="copy">Tesla Wall Connector and other Level 2 chargers, including 50 to 60 amp circuits.</span>
+          </span>
+          <span class="go">Open</span>
+        </a>
+      </li>
+      <li>
+        <a href="remodels.html">
+          <span class="num">07</span>
+          <span>
+            <strong>Remodels</strong>
+            <span class="copy">Rough-in and finish wiring for homeowners and builders.</span>
+          </span>
+          <span class="go">Open</span>
+        </a>
+      </li>
+      <li>
+        <a href="general-electrical.html">
+          <span class="num">08</span>
+          <span>
+            <strong>General electrical</strong>
+            <span class="copy">A breaker that trips every evening. A dead outlet. Lights, fans, and a safety check.</span>
+          </span>
+          <span class="go">Open</span>
+        </a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Problems people call about</h2>
+      <p>You do not need the part name. Tell us what you noticed.</p>
+    </div>
+    <div class="notice-list">
+      <article>
+        <h3>The solar app went quiet</h3>
+        <p>Monitoring stopped reporting, or it shows dead panels or microinverters. We can look at Enphase, SolarEdge, and other systems we service.</p>
+      </article>
+      <article>
+        <h3>The installer is gone</h3>
+        <p>If the company that put the system in went out of business, the equipment is still yours. We service those systems. We are not affiliated with that installer.</p>
+      </article>
+      <article>
+        <h3>The battery sat through an outage</h3>
+        <p>It did not switch over, it drained too fast, or a Powerwall needs warranty work. A battery is useful in some houses. It is not required in every house.</p>
+      </article>
+      <article>
+        <h3>A breaker keeps tripping</h3>
+        <p>It trips every evening, the panel feels warm, or an older Placerville house still has wiring nobody wants to open. A repair is often enough. Not every job needs a full replacement.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<ul class="trust">
-  <li>California C-10 License #{{ site.license }}</li>
-  <li>Enphase installer</li>
-  <li>Locally owned in Shingle Springs</li>
-  <li><a href="https://www.google.com/maps/place/Rubicon+Electric/@38.574177,-120.8699349,9z/data=!4m8!3m7!1s0x6ec81c2ad252af29:0x3072969025c3ecc4!8m2!3d38.574177!4d-120.8699349!9m1!1b1!16s%2Fg%2F11y_43_d45" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 on Google</a></li>
-</ul>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-intro">
-      <h2>How we can help</h2>
-      <p>Solar and battery service is the specialty. We also do panel upgrades, general electrical, remodels, generators, and EV chargers.</p>
+<section class="section section-paper">
+  <div class="wrap split">
+    <div class="photo-frame">
+      <img src="assets/images/work/solaredge-inverters-800.jpg" srcset="assets/images/work/solaredge-inverters-800.jpg 800w, assets/images/work/solaredge-inverters.jpg 1600w" sizes="(max-width: 899px) 100vw, 40vw" alt="SolarEdge inverters mounted on an exterior wall" width="800" height="600" loading="lazy" decoding="async">
     </div>
-    <div class="cards">
-      <a class="card" href="solar-service.html">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <h3>Solar service &amp; repair</h3>
-        <p>Troubleshooting, inverter and microinverter issues, monitoring, health checks, and panel cleaning.</p>
-        <span class="card-action">See details</span>
-      </a>
-      <a class="card" href="solar-service.html#help">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M19 10h2v4h-2M6 12h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <h3>Battery storage</h3>
-        <p>Battery installs, backup, and service, including Tesla Powerwall warranty (RMA) replacements.</p>
-        <span class="card-action">See details</span>
-      </a>
-      <a class="card" href="ev-chargers.html">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h6v10H8zM14 11h2.5a2 2 0 0 1 2 2v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 4v4M12 4v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <h3>EV chargers</h3>
-        <p>Tesla Wall Connector and other Level 2 chargers, including 50 to 60 amp circuits and replacements.</p>
-        <span class="card-action">See details</span>
-      </a>
-      <a class="card" href="generator-service.html">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 6 13h5l-1 8 8-12h-5l0-6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-        <h3>Generator service</h3>
-        <p>We service Generac and Kohler standby generators, plus inlets, interlocks, and transfer setups for portable generators.</p>
-        <span class="card-action">See details</span>
-      </a>
-      <a class="card" href="remodels.html">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        <h3>Remodels</h3>
-        <p>Rough-in and finish wiring for homeowners and for builders, including lights, switches, and canless LEDs.</p>
-        <span class="card-action">See details</span>
-      </a>
-      <a class="card" href="solar-service.html#commercial">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V10l6-4 6 4v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 20v-4h4v4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-        <h3>Commercial solar</h3>
-        <p>Inspections, troubleshooting, inverter repair, and maintenance for farms, wineries, churches, shops, and offices.</p>
-        <span class="card-action">See details</span>
-      </a>
-      <a class="card" href="panel-upgrades.html">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 8h3M8 12h3M13 8h3M13 12h3M8 16h8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <h3>Panel upgrades</h3>
-        <p>Main panel upgrades and replacement of older panels that many inspectors and insurers flag as a fire risk.</p>
-        <span class="card-action">See details</span>
-      </a>
-      <a class="card" href="general-electrical.html">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 14v3M14 14v3M9 20h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <h3>General electrical</h3>
-        <p>Ceiling fans, switches, outlets, lighting, and electrical inspections for a home purchase or a safety check.</p>
-        <span class="card-action">See details</span>
-      </a>
+    <div>
+      <h2>How a call with us goes</h2>
+      <p>When you call or text, you reach the owner, not a call center. A photo of the equipment, the error screen, or the solar app helps. You'll get a call or text back the same day.</p>
+      <p>We look at what is going on and tell you if a repair will do it. If the work needs a permit, we take it through the local building department. You get the estimate explained before we start.</p>
+      <p class="placeholder">[JOB STORY: town / problem / fix, owner to supply]</p>
     </div>
   </div>
 </section>
 
 <section class="section" id="reviews">
   <div class="wrap">
-    <h2><span class="stars" aria-hidden="true">★★★★★</span> 5.0 on Google, 7 reviews</h2>
+    <div class="section-head">
+      <h2>5.0 on Google, 7 reviews</h2>
+      <p>These are the customers' own words.</p>
+    </div>
     <div class="reviews">
       <blockquote class="review">
         <p><span class="stars" aria-label="5 out of 5 stars">★★★★★</span></p>
@@ -124,71 +218,39 @@ description: "C-10 contractor in Shingle Springs, CA. Solar and battery service,
         <footer>Jon N.</footer>
       </blockquote>
     </div>
-    <a class="button" href="https://www.google.com/maps/place/Rubicon+Electric/@38.574177,-120.8699349,9z/data=!4m8!3m7!1s0x6ec81c2ad252af29:0x3072969025c3ecc4!8m2!3d38.574177!4d-120.8699349!9m1!1b1!16s%2Fg%2F11y_43_d45" target="_blank" rel="noopener">Read all reviews on Google</a>
+    <p style="margin-top:1.2rem;"><a class="button" href="https://www.google.com/maps/place/Rubicon+Electric/@38.574177,-120.8699349,9z/data=!4m8!3m7!1s0x6ec81c2ad252af29:0x3072969025c3ecc4!8m2!3d38.574177!4d-120.8699349!9m1!1b1!16s%2Fg%2F11y_43_d45" target="_blank" rel="noopener">Read the reviews on Google</a></p>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <h2>How it works</h2>
-    <ol class="steps">
-      <li><strong>Request service</strong> online or call {{ site.phone }}.</li>
-      <li><strong>We review</strong> and confirm your appointment.</li>
-      <li><strong>Our team</strong> does the work.</li>
-    </ol>
-  </div>
-</section>
-
-{% if site.data.recent-work.size > 0 %}
-<section class="section">
-  <div class="wrap">
-    <div class="section-intro">
-      <h2>Recent work</h2>
-      <p>A few jobs from our team.</p>
-    </div>
-    <div class="cards work-cards">
-      {% for item in site.data.recent-work %}
-      <figure class="card work-card">
-        {% if item.before and item.after %}
-        <div class="compare">
-          <img src="assets/images/work/{{ item.before | replace: '.jpg', '-800.jpg' }}" srcset="assets/images/work/{{ item.before | replace: '.jpg', '-800.jpg' }} 800w, assets/images/work/{{ item.before }} 1600w" sizes="(max-width: 768px) 90vw, 280px" alt="{{ item.before_alt }}" width="800" height="600" loading="lazy" decoding="async">
-          <img src="assets/images/work/{{ item.after | replace: '.jpg', '-800.jpg' }}" srcset="assets/images/work/{{ item.after | replace: '.jpg', '-800.jpg' }} 800w, assets/images/work/{{ item.after }} 1600w" sizes="(max-width: 768px) 90vw, 280px" alt="{{ item.after_alt }}" width="800" height="600" loading="lazy" decoding="async">
-        </div>
-        {% elsif item.image %}
-        <img src="assets/images/work/{{ item.image | replace: '.jpg', '-800.jpg' }}" srcset="assets/images/work/{{ item.image | replace: '.jpg', '-800.jpg' }} 800w, assets/images/work/{{ item.image }} 1600w" sizes="(max-width: 768px) 92vw, (max-width: 900px) 46vw, 280px" alt="{{ item.alt }}" width="800" height="600" loading="lazy" decoding="async">
-        {% endif %}
-        <figcaption>{{ item.caption }}</figcaption>
-      </figure>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-<section class="section area">
+<section class="section section-paper area">
   <div class="wrap area-grid">
-    <img src="assets/images/service-area.jpg" alt="Map of the region around Sacramento, Placerville, Folsom, and Grass Valley">
+    <img src="assets/images/service-area.jpg" alt="Map of the region around Sacramento, Placerville, Folsom, and Grass Valley" width="800" height="800" loading="lazy" decoding="async">
     <div>
-      <h2>Service area</h2>
-      <p>We're local in Shingle Springs, El Dorado County, CA and serve the Placerville, Cameron Park, El Dorado Hills, Folsom, Rescue, Sacramento, Elk Grove, South Lake Tahoe, and Grass Valley areas.</p>
+      <h2>Where we work</h2>
+      <p>We are based at 3558 Meder Road in Shingle Springs. Most of our work is around El Dorado County, including Placerville, Cameron Park, El Dorado Hills, and Diamond Springs. We also go to Folsom and the nearby towns on the map.</p>
+      <p>Wells, long trenches, and PG&amp;E shutoffs come up on foothill jobs. Tell us what the property is like when you call.</p>
     </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap faq">
-    <h2>Common questions</h2>
+<section class="section faq">
+  <div class="wrap">
+    <h2>Questions we hear a lot</h2>
     <details>
-      <summary>Do you service systems another company installed?</summary>
-      <p>Yes. We service and repair solar and battery systems, including ones installed by another company. We are not affiliated with that installer. Details are on the <a href="solar-service.html">solar service</a> page.</p>
+      <summary>Do you work on systems another company installed?</summary>
+      <p>Yes. We service and repair solar and battery systems, including ones installed by another company. We are not affiliated with that installer.</p>
     </details>
     <details>
       <summary>My solar installer went out of business. Can you help?</summary>
       <p>Yes. We help owners whose installer stopped servicing the system. Details are on the <a href="solar-service.html">solar service</a> page.</p>
     </details>
     <details>
+      <summary>Do I need a battery?</summary>
+      <p>A battery may be a good fit if you want backup during a shutoff. It is not needed in every home. We will tell you if a repair on the solar is the real issue.</p>
+    </details>
+    <details>
       <summary>Do I need a panel upgrade for an EV charger or a battery?</summary>
-      <p>Not always. If the panel cannot support the new equipment, an upgrade may be part of the job. We look at the panel before deciding. See <a href="panel-upgrades.html">panel upgrades</a>.</p>
+      <p>Not always. If the panel cannot support the new equipment, an upgrade may be part of the job. We look at the panel before deciding.</p>
     </details>
     <details>
       <summary>Do you pull permits?</summary>
@@ -199,11 +261,11 @@ description: "C-10 contractor in Shingle Springs, CA. Solar and battery service,
 
 <section class="band">
   <div class="wrap">
-    <h2>Need service?</h2>
-    <p>Send a request or call. We will get back to you to confirm a time.</p>
-    <div class="button-group">
-      <a class="button" href="contact.html#request-service">Request Service</a>
-      <a class="button button-ghost" href="tel:{{ site.phone }}">Call {{ site.phone }}</a>
+    <h2>What's going on at the house?</h2>
+    <p>Call or send a note. A photo of the equipment helps.</p>
+    <a class="hero-phone" href="tel:{{ site.phone }}">{{ site.phone }}</a>
+    <div class="button-row">
+      <a class="button button-ghost" href="contact.html#request-service">Send it over</a>
     </div>
   </div>
 </section>
