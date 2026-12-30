@@ -22,25 +22,34 @@
     };
   }
 
+  function wholeNumber(value) {
+    if (!/^[0-9]+$/.test(value || "")) return null;
+    var number = Number(value);
+    if (!Number.isInteger(number) || number < 1) return null;
+    return number;
+  }
+
   function readSummary() {
     var params = new URLSearchParams(window.location.search);
-    if (!params.has("panels") || !params.has("total")) return null;
-    var panels = params.get("panels");
-    var story = params.get("story") === "2" ? "two-story" : "single-story";
-    var planes = params.get("planes") || "1";
-    var steep = params.get("steep") === "yes" ? "yes" : "no";
-    var second = params.get("second") === "yes";
-    var total = params.get("total");
-    var plan = params.get("plan") || "none";
-    if (!planNames[plan]) plan = "none";
-    var text = "Solar panel cleaning estimate: " + panels + " panels, " + story + ", " +
-      planes + " roof plane" + (planes === "1" ? "" : "s") + ", steep roof: " + steep +
-      ", second visit: " + (second ? "yes" : "no") + ", total " + money(Number(total)) +
+    var panels = wholeNumber(params.get("panels"));
+    var planes = wholeNumber(params.get("planes"));
+    var total = wholeNumber(params.get("total"));
+    var story = params.get("story");
+    var steep = params.get("steep");
+    var second = params.get("second");
+    var plan = params.get("plan");
+    if (panels === null || planes === null || total === null) return null;
+    if (story !== "one" && story !== "two") return null;
+    if (steep !== "yes" && steep !== "no") return null;
+    if (second !== "yes" && second !== "no") return null;
+    if (plan !== "basic" && plan !== "plus" && plan !== "total" && plan !== "none") return null;
+
+    var storyLabel = story === "two" ? "two-story" : "single-story";
+    var text = "Solar panel cleaning estimate: " + panels + " panels, " + storyLabel + ", " +
+      planes + " roof plane" + (planes === 1 ? "" : "s") + ", steep roof: " + steep +
+      ", second visit: " + second + ", total " + money(total) +
       ", plan: " + planNames[plan] + ".";
-    if (plan !== "none" && params.get("monthly")) {
-      text += " Monthly estimate " + money(Number(params.get("monthly"))) + ".";
-    }
-    return { text: text, params: params };
+    return { text: text };
   }
 
   function fillContactSummary() {
@@ -177,13 +186,12 @@
     if (!latest || !latestInputs) return "contact.html";
     var params = new URLSearchParams();
     params.set("panels", String(latestInputs.panels));
-    params.set("story", latestInputs.story);
+    params.set("story", latestInputs.story === "2" ? "two" : "one");
     params.set("planes", String(latestInputs.planes));
     params.set("steep", latestInputs.steep ? "yes" : "no");
     params.set("second", latest.second ? "yes" : "no");
     params.set("total", String(latest.total));
     params.set("plan", selectedPlan);
-    if (selectedPlan !== "none") params.set("monthly", String(latest.plans[selectedPlan]));
     return "contact.html?" + params.toString();
   }
 
