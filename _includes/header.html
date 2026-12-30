@@ -1,50 +1,47 @@
 <header class="site-header">
   <div class="wrap header-bar">
     <a class="logo" href="index.html">
-      <img src="assets/images/logo.png" alt="{{ site.name }} - Home">
-      <span>Lic. #{{ site.license }}</span>
+      <img src="assets/images/logo.png" alt="{{ site.name }} home">
+      <span class="logo-text">
+        <span>Lic. #{{ site.license }}</span>
+      </span>
     </a>
-
+    <nav class="header-links" aria-label="Quick links">
+      <a href="solar-service.html">Solar</a>
+      <a href="about.html">About</a>
+      <a href="certs-systems.html">Certs</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="header-phone" href="tel:{{ site.phone }}">{{ site.phone }}</a>
     <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
       Menu
     </button>
-
-    <nav id="site-nav" aria-label="Primary">
-      <div class="services">
-        <button class="services-toggle" type="button" data-services-toggle aria-expanded="false" aria-controls="services-menu">
-          Services
-        </button>
-        <div class="mega" id="services-menu">
-          <div class="wrap mega-grid">
-            <div>
-              <p class="mega-label">Solar &amp; battery</p>
-              <a href="solar-service.html">Solar service &amp; repair</a>
-              <a href="solar-service.html#help">Battery storage / Powerwall</a>
-              <a href="solar-service.html#commercial">Commercial solar</a>
-            </div>
-            <div>
-              <p class="mega-label">Power &amp; panels</p>
-              <a href="panel-upgrades.html">Panel upgrades</a>
-              <a href="generator-service.html">Generator service</a>
-              <a href="ev-chargers.html">EV chargers</a>
-            </div>
-            <div>
-              <p class="mega-label">Home &amp; commercial</p>
-              <a href="general-electrical.html">General electrical</a>
-              <a href="remodels.html">Remodels &amp; contractors</a>
-              <a href="general-electrical.html#light-commercial">Light commercial</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <a href="about.html" {% if page.path == "about.html" %}aria-current="page"{% endif %}>About</a>
-      <a href="certs-systems.html" {% if page.path == "certs-systems.html" %}aria-current="page"{% endif %}>Certs</a>
-      <a href="contact.html" {% if page.path == "contact.html" %}aria-current="page"{% endif %}>Contact</a>
-    </nav>
-
-    <div class="header-actions">
-      <a class="header-phone" href="tel:{{ site.phone }}">{{ site.phone }}</a>
-      <a class="button" href="contact.html#request-service">Request Service</a>
-    </div>
   </div>
 </header>
+
+<nav class="site-nav" id="site-nav" aria-label="Primary" hidden>
+  <button class="nav-close" type="button" data-nav-close>Close</button>
+  <div class="nav-panel">
+    <div>
+      <p class="nav-kicker">Services</p>
+      <div class="nav-services">
+        <a href="solar-service.html" {% if page.path == "solar-service.html" %}aria-current="page"{% endif %}>Solar and battery service</a>
+        <a href="panel-upgrades.html" {% if page.path == "panel-upgrades.html" %}aria-current="page"{% endif %}>Panel upgrades</a>
+        <a href="generator-service.html" {% if page.path == "generator-service.html" %}aria-current="page"{% endif %}>Generator service</a>
+        <a href="ev-chargers.html" {% if page.path == "ev-chargers.html" %}aria-current="page"{% endif %}>EV chargers</a>
+        <a href="general-electrical.html" {% if page.path == "general-electrical.html" %}aria-current="page"{% endif %}>General electrical</a>
+        <a href="remodels.html" {% if page.path == "remodels.html" %}aria-current="page"{% endif %}>Remodels</a>
+      </div>
+    </div>
+    <div>
+      <p class="nav-kicker">Shop</p>
+      <div class="nav-pages">
+        <a href="about.html" {% if page.path == "about.html" %}aria-current="page"{% endif %}>About</a>
+        <a href="certs-systems.html" {% if page.path == "certs-systems.html" %}aria-current="page"{% endif %}>Certs and systems</a>
+        <a href="contact.html" {% if page.path == "contact.html" %}aria-current="page"{% endif %}>Contact</a>
+      </div>
+      <p class="nav-kicker" style="margin-top:1.6rem;">Call</p>
+      <a class="nav-call" href="tel:{{ site.phone }}">{{ site.phone }}</a>
+    </div>
+  </div>
+</nav>
