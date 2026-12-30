@@ -536,6 +536,50 @@ a:hover { color: var(--rust-ink); }
   padding: 0.5rem;
 }
 
+.table-wrap {
+  overflow-x: auto;
+  margin: 0 0 1rem;
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+}
+
+.price-table th,
+.price-table td {
+  border: 1px solid var(--line);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.price-table th {
+  background: var(--green);
+  color: var(--white);
+  font-family: "Zilla Slab", serif;
+}
+
+.price-table td:last-child,
+.price-table th:last-child {
+  white-space: nowrap;
+  width: 8.5rem;
+}
+
+@media (max-width: 640px) {
+  .price-table th,
+  .price-table td {
+    padding: 0.55rem 0.6rem;
+    font-size: 0.98rem;
+  }
+
+  .price-table td:last-child,
+  .price-table th:last-child {
+    width: 6.5rem;
+  }
+}
+
 .site-footer {
   background: var(--green);
   color: #e7efe8;
