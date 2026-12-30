@@ -103,5 +103,8 @@
   </main>
   {% include footer.html %}
   <script src="assets/js/site.js"></script>
+  {% if page.path == "solar-panel-cleaning.html" or page.path == "contact.html" %}
+  <script src="assets/js/cleaning-estimate.js"></script>
+  {% endif %}
 </body>
 </html>

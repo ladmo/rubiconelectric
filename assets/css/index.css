@@ -536,6 +536,166 @@ a:hover { color: var(--rust-ink); }
   padding: 0.5rem;
 }
 
+.estimate-panel,
+.estimate-summary {
+  background: var(--white);
+  border: 2px solid var(--green);
+  padding: 1rem 1rem 1.15rem;
+  margin: 0 0 1.6rem;
+}
+
+.estimate-form {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.estimate-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.estimate-field label,
+.estimate-field legend {
+  display: block;
+  font-weight: 700;
+  color: var(--green);
+  margin: 0 0 0.35rem;
+}
+
+.estimate-field input[type="number"],
+.estimate-field input[type="text"],
+.estimate-field input[type="tel"],
+.estimate-field input[type="email"] {
+  width: 100%;
+  max-width: 22rem;
+  min-height: 2.7rem;
+  padding: 0.4rem 0.65rem;
+  border: 2px solid var(--green);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.estimate-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0.25rem 0;
+}
+
+.estimate-choice input {
+  margin-top: 0.3rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--teal);
+  flex: 0 0 auto;
+}
+
+.estimate-hint {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.estimate-error {
+  margin: 0.35rem 0 0;
+  color: var(--rust-ink);
+  font-weight: 700;
+}
+
+.estimate-form .button {
+  justify-self: start;
+  cursor: pointer;
+  font: inherit;
+}
+
+.estimate-result {
+  margin-top: 1.2rem;
+  padding-top: 1rem;
+  padding-bottom: 0.4rem;
+  border-top: 2px solid var(--line);
+  scroll-margin-bottom: 5.5rem;
+}
+
+#estimate-book {
+  scroll-margin-bottom: 5.5rem;
+}
+
+.estimate-lines {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.estimate-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.estimate-lines li span:last-child {
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.estimate-lines .estimate-total {
+  border-bottom: 0;
+  color: var(--green);
+  font-family: "Zilla Slab", "Palatino Linotype", serif;
+  font-size: 1.15rem;
+}
+
+.estimate-summary {
+  margin: 0 0 1rem;
+}
+
+.estimate-plans {
+  margin: 0 0 1rem;
+}
+
+.care-plans {
+  margin: 0 0 1.6rem;
+}
+
+.care-plan-grid {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1.2rem;
+}
+
+.care-plan-card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 250, 243, 0.82);
+  border: 1px solid var(--line);
+  padding: 0.95rem;
+}
+
+.care-plan-card h3 {
+  margin-bottom: 0.35rem;
+}
+
+.care-plan-price {
+  color: var(--rust-ink);
+  font-weight: 700;
+}
+
+.care-plan-card .button {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+@media (min-width: 760px) {
+  .care-plan-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 .table-wrap {
   overflow-x: auto;
   margin: 0 0 1rem;
@@ -698,6 +858,19 @@ a:hover { color: var(--rust-ink); }
 
   body { padding-bottom: 3.5rem; }
   html { scroll-padding-bottom: 4rem; }
+}
+
+@media (max-width: 640px) {
+  .estimate-field input[type="number"],
+  .estimate-field input[type="text"],
+  .estimate-field input[type="tel"],
+  .estimate-field input[type="email"] {
+    max-width: none;
+  }
+
+  .estimate-result {
+    padding-bottom: 4.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
