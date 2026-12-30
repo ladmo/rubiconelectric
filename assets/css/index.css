@@ -840,6 +840,73 @@ a {
   width: 8.5rem;
 }
 
+.estimate-form,
+.estimate-result {
+  background: var(--panel);
+  border-radius: var(--radius-box);
+  padding: 1rem 1.05rem 1.15rem;
+  margin: 0 0 1.25rem;
+}
+
+.estimate-field {
+  margin: 0 0 0.9rem;
+}
+
+.estimate-field label,
+.estimate-field legend {
+  display: block;
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+}
+
+.estimate-field input[type="number"],
+.estimate-field input[type="text"],
+.estimate-field input[type="tel"],
+.estimate-field input[type="email"] {
+  width: 100%;
+  max-width: 22rem;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+}
+
+.estimate-field fieldset,
+fieldset.estimate-field {
+  border: 0;
+  padding: 0;
+  margin: 0 0 0.9rem;
+}
+
+.estimate-field label:has(input[type="radio"]),
+.estimate-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-weight: 400;
+  margin: 0.25rem 0;
+}
+
+.estimate-hint,
+.estimate-error {
+  margin: 0.35rem 0 0;
+}
+
+.estimate-error {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.estimate-result ul {
+  margin-top: 0.4rem;
+}
+
+.estimate-result .button {
+  margin-top: 0.4rem;
+}
+
 .pills {
   display: flex;
   flex-wrap: wrap;
