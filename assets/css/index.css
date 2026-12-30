@@ -692,6 +692,15 @@ a { color: var(--green); }
 
 .page-hero p { max-width: 40rem; color: var(--muted); }
 
+.hero-callout {
+  margin: 0.9rem 0;
+  padding: 0.75rem 0.9rem;
+  background: var(--teal-soft);
+  border-left: 4px solid var(--teal);
+  color: var(--green);
+  font-weight: 600;
+}
+
 .page-hero img {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -826,9 +835,49 @@ blockquote {
 #light-commercial,
 #estimate,
 #prices,
-#estimate-result {
+#estimate-result,
+#care-plans {
   scroll-margin-top: 8.5rem;
   scroll-margin-bottom: 6.5rem;
+}
+
+.care-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 0 0 1.4rem;
+}
+
+.care-plan h3 { margin-bottom: 0.4rem; }
+
+.care-plan-price {
+  font-weight: 700;
+  color: var(--green);
+  margin: 0 0 0.55rem;
+}
+
+.care-plan .button {
+  margin-top: 0.4rem;
+}
+
+.care-plan-home { margin-top: 0.8rem; }
+
+.estimate-plans {
+  margin: 1rem 0;
+}
+
+.estimate-plans h3 { margin-bottom: 0.6rem; }
+
+.estimate-plan-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.4rem 0;
+}
+
+.estimate-plan-choice input {
+  margin-top: 0.3rem;
+  accent-color: var(--teal);
 }
 
 .estimate-form,
@@ -952,6 +1001,10 @@ blockquote {
   .estimate-result {
     margin-bottom: 5.5rem;
   }
+
+  .care-plan-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media screen and (max-width: 980px) {
@@ -1021,6 +1074,8 @@ blockquote {
   .desk-hero figure { display: none; }
 
   .button-group { flex-direction: column; align-items: stretch; }
+
+  .page-hero .button-group { margin-bottom: 4.8rem; }
 
   .mobile-cta {
     position: fixed;

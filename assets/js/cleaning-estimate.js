@@ -1,6 +1,15 @@
 (function () {
   var form = document.getElementById("cleaning-estimate");
   var result = document.getElementById("estimate-result");
+  var selectedPlan = "none";
+  var latestDetails = null;
+
+  var planNames = {
+    none: "One-time cleaning",
+    basic: "Basic Care",
+    plus: "Plus Care",
+    total: "Total Care"
+  };
 
   function money(amount) {
     return "$" + amount.toLocaleString("en-US");
@@ -47,7 +56,15 @@
       lines.push({ label: "Steep roof (steeper than 7:12)", amount: 50 });
     }
     var total = lines.reduce(function (sum, line) { return sum + line.amount; }, 0);
-    return { lines: lines, total: total };
+    return { lines: lines, total: total, addons: total - 375 };
+  }
+
+  function planMonthly(addons) {
+    return {
+      basic: Math.ceil(29 + (addons * 1) / 12),
+      plus: Math.ceil(55 + (addons * 2) / 12),
+      total: Math.ceil(75 + (addons * 2) / 12)
+    };
   }
 
   function summaryText(details) {
@@ -55,7 +72,11 @@
     var planes = details.planes === 1 ? "1 roof plane" : details.planes + " roof planes";
     var steep = details.steep ? "steep roof" : "not a steep roof";
     var second = details.second ? "second visit included" : "one visit";
-    return "Cleaning estimate: " + details.panels + " panels, " + story + ", " + planes + ", " + steep + ", " + second + ", total " + money(details.total) + ".";
+    var plan = planNames[details.plan] || planNames.none;
+    var price = details.plan && details.plan !== "none"
+      ? money(details.monthly) + " a month"
+      : "total " + money(details.total);
+    return "Cleaning estimate: " + details.panels + " panels, " + story + ", " + planes + ", " + steep + ", " + second + ", " + plan + ", " + price + ".";
   }
 
   function bookUrl(details) {
@@ -66,7 +87,18 @@
     params.set("steep", details.steep ? "yes" : "no");
     params.set("second", details.second ? "yes" : "no");
     params.set("total", String(details.total));
+    params.set("plan", details.plan || "none");
+    if (details.plan && details.plan !== "none") params.set("monthly", String(details.monthly));
     return "contact.html?" + params.toString();
+  }
+
+  function updateBookLink() {
+    if (!latestDetails) return;
+    var monthly = planMonthly(latestDetails.addons);
+    latestDetails.plan = selectedPlan;
+    latestDetails.monthly = selectedPlan === "none" ? 0 : monthly[selectedPlan];
+    var book = document.getElementById("estimate-book");
+    if (book) book.href = bookUrl(latestDetails);
   }
 
   function renderResult(details, visit) {
@@ -85,11 +117,36 @@
       totals = "<tr class=\"estimate-total\"><th scope=\"row\">Total</th><td>" + money(visit.total) + "</td></tr>";
       details.total = visit.total;
     }
+    var monthly = planMonthly(visit.addons);
+    details.addons = visit.addons;
+    details.plan = selectedPlan;
+    details.monthly = selectedPlan === "none" ? 0 : monthly[selectedPlan];
+    latestDetails = details;
+
+    function choice(value, label) {
+      var checked = selectedPlan === value ? " checked" : "";
+      return "<label class=\"estimate-plan-choice\"><input type=\"radio\" name=\"estimate-plan\" value=\"" + value + "\"" + checked + "> " + label + "</label>";
+    }
+
     result.hidden = false;
     result.innerHTML =
       "<h3>Your cleaning estimate</h3>" +
       "<table class=\"estimate-lines\"><tbody>" + rows + totals + "</tbody></table>" +
+      "<div class=\"estimate-plans\">" +
+      "<h3>Or join a Solar Care Plan</h3>" +
+      "<table class=\"estimate-lines\"><tbody>" +
+      "<tr><th scope=\"row\">Basic Care</th><td>" + money(monthly.basic) + "/mo</td></tr>" +
+      "<tr><th scope=\"row\">Plus Care</th><td>" + money(monthly.plus) + "/mo</td></tr>" +
+      "<tr><th scope=\"row\">Total Care</th><td>" + money(monthly.total) + "/mo</td></tr>" +
+      "</tbody></table>" +
+      "<fieldset class=\"estimate-field\"><legend>Choose one</legend>" +
+      choice("none", "One-time cleaning") +
+      choice("basic", "Basic Care, " + money(monthly.basic) + "/mo") +
+      choice("plus", "Plus Care, " + money(monthly.plus) + "/mo") +
+      choice("total", "Total Care, " + money(monthly.total) + "/mo") +
+      "</fieldset>" +
       "<p>This is an estimate. We'll confirm the final price when we see your system on site. Critter guards, if needed, are quoted separately.</p>" +
+      "</div>" +
       "<p>Ground mounts or anything unusual? Text us a photo at <a href=\"tel:+15306205191\">(530) 620-5191</a>.</p>" +
       "<a class=\"button\" id=\"estimate-book\" href=\"" + bookUrl(details) + "\">Book / Request this cleaning</a>";
   }
@@ -98,6 +155,7 @@
     if (!result) return;
     result.hidden = true;
     result.innerHTML = "";
+    latestDetails = null;
   }
 
   if (form && result) {
@@ -152,7 +210,25 @@
     form.addEventListener("input", hideResult);
     form.addEventListener("change", hideResult);
     result.setAttribute("tabindex", "-1");
+
+    result.addEventListener("change", function (event) {
+      if (event.target && event.target.name === "estimate-plan") {
+        selectedPlan = event.target.value;
+        updateBookLink();
+      }
+    });
   }
+
+  document.querySelectorAll("[data-plan]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      selectedPlan = link.getAttribute("data-plan") || "none";
+      if (latestDetails && result && !result.hidden) {
+        var radio = result.querySelector("input[name='estimate-plan'][value='" + selectedPlan + "']");
+        if (radio) radio.checked = true;
+        updateBookLink();
+      }
+    });
+  });
 
   var summary = document.getElementById("estimate-summary");
   if (summary) {
@@ -161,14 +237,18 @@
     var planes = wholeNumber(params.get("planes"));
     var total = Number(params.get("total"));
     var story = params.get("story");
-    if (panels && planes && Number.isInteger(total) && total > 0 && (story === "single" || story === "two")) {
+    var plan = params.get("plan") || "none";
+    var monthly = Number(params.get("monthly"));
+    if (panels && planes && Number.isInteger(total) && total > 0 && (story === "single" || story === "two") && planNames[plan]) {
       var text = summaryText({
         panels: panels,
         story: story,
         planes: planes,
         steep: params.get("steep") === "yes",
         second: params.get("second") === "yes",
-        total: total
+        total: total,
+        plan: plan,
+        monthly: Number.isInteger(monthly) ? monthly : 0
       });
       summary.hidden = false;
       summary.textContent = text;
