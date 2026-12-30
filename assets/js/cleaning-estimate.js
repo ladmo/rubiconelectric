@@ -12,6 +12,22 @@
     return price;
   }
 
+  function planPrices(visit1) {
+    var addons = visit1 - 375;
+    return {
+      basic: Math.ceil(29 + (addons * 1) / 12),
+      plus: Math.ceil(55 + (addons * 2) / 12),
+      total: Math.ceil(75 + (addons * 2) / 12)
+    };
+  }
+
+  function planLabel(plan) {
+    if (plan === "basic") return "Basic Care";
+    if (plan === "plus") return "Plus Care";
+    if (plan === "total") return "Total Care";
+    return "one-time cleaning";
+  }
+
   function showError(id, message) {
     var node = document.getElementById(id);
     if (!node) return;
@@ -34,6 +50,7 @@
       var story = form.story.value;
       var steep = form.steep.value;
       var second = form.second.checked;
+      var plan = form.plan.value;
       var ok = true;
 
       if (!Number.isInteger(panels) || panels < 1) {
@@ -94,20 +111,58 @@
       html += "<p>This is an estimate. We'll confirm the final price when we see your system on site. Critter guards, if needed, are quoted separately.</p>";
       html += "<p>Ground mounts or anything unusual? Text us a photo at (530) 620-5191.</p>";
 
-      var query = new URLSearchParams({
-        panels: String(panels),
-        story: story,
-        planes: String(planes),
-        steep: steep,
-        second: second ? "yes" : "no",
-        total: String(total)
-      });
-      html += '<p><a class="button" href="contact.html?' + query.toString() + '">Book / Request this cleaning</a></p>';
+      var plans = planPrices(visit1);
+      html += "<h3>Or join a Solar Care Plan</h3>";
+      html += "<ul>";
+      html += "<li>Basic Care: " + money(plans.basic) + "/mo</li>";
+      html += "<li>Plus Care: " + money(plans.plus) + "/mo</li>";
+      html += "<li>Total Care: " + money(plans.total) + "/mo</li>";
+      html += "</ul>";
+      html += "<p>This is an estimate. We'll confirm the final price when we see your system on site.</p>";
+      html += '<fieldset class="estimate-field"><legend>Book this as</legend>';
+      html += '<label><input type="radio" name="book-plan" value="none"' + (plan === "none" ? " checked" : "") + "> One-time cleaning</label>";
+      html += '<label><input type="radio" name="book-plan" value="basic"' + (plan === "basic" ? " checked" : "") + "> Basic Care</label>";
+      html += '<label><input type="radio" name="book-plan" value="plus"' + (plan === "plus" ? " checked" : "") + "> Plus Care</label>";
+      html += '<label><input type="radio" name="book-plan" value="total"' + (plan === "total" ? " checked" : "") + "> Total Care</label>";
+      html += "</fieldset>";
+
+      function bookHref(chosen) {
+        var query = new URLSearchParams({
+          panels: String(panels),
+          story: story,
+          planes: String(planes),
+          steep: steep,
+          second: second ? "yes" : "no",
+          total: String(total),
+          plan: chosen
+        });
+        return "contact.html?" + query.toString();
+      }
+
+      html += '<p><a class="button" id="book-cleaning" href="' + bookHref(plan) + '">Book / Request this cleaning</a></p>';
 
       result.innerHTML = html;
       result.hidden = false;
+      result.querySelectorAll('input[name="book-plan"]').forEach(function (input) {
+        input.addEventListener("change", function () {
+          var link = document.getElementById("book-cleaning");
+          if (link) link.setAttribute("href", bookHref(input.value));
+          var formPlan = form.querySelector('input[name="plan"][value="' + input.value + '"]');
+          if (formPlan) formPlan.checked = true;
+        });
+      });
     });
   }
+
+  document.querySelectorAll("[data-plan]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var plan = button.getAttribute("data-plan");
+      var choice = form && form.querySelector('input[name="plan"][value="' + plan + '"]');
+      if (choice) choice.checked = true;
+      var target = document.getElementById("estimate");
+      if (target) target.scrollIntoView();
+    });
+  });
 
   var summary = document.getElementById("cleaning-estimate-summary");
   if (summary) {
@@ -118,7 +173,8 @@
       var secondLabel = params.get("second") === "yes" ? "second visit included" : "one visit";
       var totalNumber = Number(params.get("total"));
       var totalLabel = Number.isFinite(totalNumber) ? money(totalNumber) : params.get("total");
-      summary.textContent = "Cleaning estimate: " + params.get("panels") + " panels, " + storyLabel + ", " + params.get("planes") + " roof planes, " + steepLabel + ", " + secondLabel + ", total " + totalLabel + ".";
+      var plan = params.get("plan") || "none";
+      summary.textContent = "Cleaning estimate: " + params.get("panels") + " panels, " + storyLabel + ", " + params.get("planes") + " roof planes, " + steepLabel + ", " + secondLabel + ", " + planLabel(plan) + ", total " + totalLabel + ".";
       summary.hidden = false;
     }
   }

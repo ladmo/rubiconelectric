@@ -907,6 +907,27 @@ fieldset.estimate-field {
   margin-top: 0.4rem;
 }
 
+.care-plans {
+  grid-template-columns: 1fr;
+  margin: 0 0 1.25rem;
+}
+
+.care-plans .card {
+  border-radius: var(--radius-box);
+}
+
+.care-plans .button {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 1rem;
+}
+
+@media screen and (min-width: 800px) {
+  .care-plans {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 .pills {
   display: flex;
   flex-wrap: wrap;
