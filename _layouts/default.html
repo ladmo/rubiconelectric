@@ -47,14 +47,6 @@
       }{% unless forloop.last %},{% endunless %}
       {% endfor %}
     ],
-    "hasCredential": [
-      {
-        "@type": "EducationalOccupationalCredential",
-        "credentialCategory": "license",
-        "name": "California C-10 Electrical Contractor",
-        "identifier": {{ site.license | jsonify }}
-      }
-    ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Electrical services",
