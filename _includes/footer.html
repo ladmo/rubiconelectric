@@ -4,7 +4,7 @@
       <p class="footer-name">Rubicon Electric Inc</p>
       <p>{{ site.street }}<br>{{ site.city }}, {{ site.region }} {{ site.postal }}</p>
       <p>California C-10 license #{{ site.license }}</p>
-      <p>We're certified for Tesla, Enphase, and SolarEdge, and we service many other brands too. Locally owned in Shingle Springs.</p>
+      <p>Licensed electrical contractor, not a handyman. Locally owned in Shingle Springs.</p>
     </div>
     <div class="footer-links">
       <p class="footer-name">If something is wrong</p>
@@ -16,14 +16,17 @@
       <a href="ev-chargers.html">EV charger</a>
       <a href="general-electrical.html">Breaker that keeps tripping</a>
       <a href="remodels.html">Remodel wiring</a>
+      <a href="services.html">Services and prices</a>
     </div>
     <div class="footer-links">
       <p class="footer-name">Reach us</p>
-      <a href="tel:{{ site.phone }}">{{ site.phone }}</a>
+      <a href="tel:{{ site.telephone }}">{{ site.phone }}</a>
+      <a href="sms:{{ site.telephone }}">Text {{ site.phone }}</a>
       <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-      <a href="contact.html#request-service">Send it over</a>
+      <a href="{{ site.lead_form }}" target="_blank" rel="noopener">Book</a>
+      <a href="contact.html#request-service">Request service</a>
       <a href="about.html">About</a>
-      <a href="certs-systems.html">Credentials</a>
+      <a href="brands.html">Brands we service</a>
     </div>
   </div>
   <div class="wrap">
@@ -32,6 +35,6 @@
 </footer>
 
 <div class="mobile-cta">
-  <a href="tel:{{ site.phone }}">Call</a>
-  <a href="contact.html#request-service">Send it over</a>
+  <a href="tel:{{ site.telephone }}">Call</a>
+  <a href="{{ site.lead_form }}" target="_blank" rel="noopener">Book</a>
 </div>

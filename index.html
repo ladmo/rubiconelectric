@@ -15,10 +15,11 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County. 
     <div>
       <p class="eyebrow">Rubicon Electric · Shingle Springs</p>
       <h1>What's going on?</h1>
-      <p class="lede">Pick the problem that sounds like yours. If the solar app stopped reporting, the battery sat idle in the last outage, or a breaker trips every evening, start there. When you call or text, you reach the owner, not a call center.</p>
+      <p class="lede">Pick the problem that sounds like yours. If the solar app stopped reporting, the battery sat idle in the last outage, or a breaker trips every evening, start there. Kim answers the phone and texts himself, and you'll hear back the same day.</p>
       <div class="button-group">
-        <a class="button" href="tel:{{ site.phone }}">Call {{ site.phone }}</a>
-        <a class="button button-ghost" href="contact.html#request-service">Send it over</a>
+        <a class="button" href="tel:{{ site.telephone }}">Call {{ site.phone }}</a>
+        <a class="button button-ghost" href="sms:{{ site.telephone }}">Text {{ site.phone }}</a>
+        <a class="button" href="{{ site.lead_form }}" target="_blank" rel="noopener">Book</a>
       </div>
     </div>
     <figure>
@@ -92,26 +93,70 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County. 
   </div>
 </section>
 
-<section class="section section-tight">
+<section class="section section-tight" id="prices">
   <div class="wrap">
-    <div class="check-card service-blurb">
-      <h2>Solar panel cleaning</h2>
-      <p><strong>Cleaning by a licensed electrician.</strong> We clean pollen, dust, ash, and bird droppings off solar panels by hand, gently and without anything that could void your warranty. Every cleaning comes with a system checkup from a licensed and insured electrical contractor, and we send you photos of anything we find. Cleaning with the checkup starts at $375. <a href="solar-panel-cleaning.html#checkup">See what the checkup covers</a></p>
-    </div>
-    <div class="check-card service-blurb care-plan-home">
-      <p>Solar Care Plans start at $29 a month: yearly cleaning, a system checkup, and priority scheduling. <a href="solar-panel-cleaning.html#care-plans">See the plans</a></p>
+    <h2>Starting-at prices</h2>
+    <p class="lede">These are starting points. The final price depends on the job. <a href="services.html#prices">See the full price menu</a>.</p>
+    <div class="price-short">
+      <div class="check-card price-chip">
+        <h3>Service call</h3>
+        <strong>$195</strong>
+        <p>Trip and the first 30 minutes.</p>
+      </div>
+      <div class="check-card price-chip">
+        <h3>EV charger install</h3>
+        <strong>$1,095</strong>
+        <p>Charger supplied by the customer.</p>
+      </div>
+      <div class="check-card price-chip">
+        <h3>200A panel upgrade</h3>
+        <strong>$4,195</strong>
+        <p>Starting price for a typical upgrade.</p>
+      </div>
+      <div class="check-card price-chip">
+        <h3>Solar troubleshooting</h3>
+        <strong>$345</strong>
+        <p>Service call for solar repair.</p>
+      </div>
+      <div class="check-card price-chip">
+        <h3>Generator service</h3>
+        <strong>$270</strong>
+        <p>Service or repair, starting at.</p>
+      </div>
+      <div class="check-card price-chip">
+        <h3>Solar panel cleaning</h3>
+        <strong>$375</strong>
+        <p>Includes a system checkup and photos.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="cred-band" aria-label="License and certifications">
+<section class="section section-tight">
   <div class="wrap">
-    <ul>
-      <li><strong>C-10 license #{{ site.license }}</strong> California electrical contractor</li>
-      <li><strong>Tesla certified</strong> Powerwall and Tesla energy</li>
-      <li><strong>Enphase certified</strong> Microinverters and monitoring</li>
-      <li><strong>SolarEdge certified</strong> Inverters and monitoring</li>
-    </ul>
+    <div class="check-card service-blurb">
+      <h2>Solar panel cleaning</h2>
+      <p><strong>Cleaning by a licensed electrician.</strong> We clean pollen, dust, ash, and bird droppings off solar panels by hand. Every cleaning comes with a system checkup from a licensed C-10 electrical contractor, and we send you photos of anything we find. Cleaning with the checkup starts at $375. <a href="solar-panel-cleaning.html#checkup">See what the checkup covers</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="owner-band" id="owner-story">
+  <div class="wrap owner-grid">
+    <div>
+      <p class="eyebrow">Owner on the phone</p>
+      <h2>A local electrician who picks up</h2>
+      <p>I'm Kim Welch. I own Rubicon Electric in Shingle Springs. I hold the C-10 license, and I answer the phone and texts myself. If you can text a photo of the inverter screen, the error, or the panel, that helps us see the job before we roll out. You'll get a call or text back the same day.</p>
+      <p>When we come out, you get a licensed electrical contractor, not a handyman. We work on systems another company installed. If a repair is enough, we say so.</p>
+      <p><a href="about.html#owner-story">Read how I got here</a></p>
+    </div>
+    <img class="owner-photo" src="assets/images/work/solar-tracker-pines.jpg" srcset="assets/images/work/solar-tracker-pines-800.jpg 800w, assets/images/work/solar-tracker-pines.jpg 1600w" sizes="(min-width: 900px) 24rem, 100vw" alt="Solar tracker standing among pine trees" width="800" height="600" loading="lazy" decoding="async">
+  </div>
+</section>
+
+<section class="license-band" aria-label="License">
+  <div class="wrap">
+    <p><strong>C-10 license #{{ site.license }}</strong> · California electrical contractor, licensed, bonded, and insured. CSLB #{{ site.license }}.</p>
   </div>
 </section>
 
@@ -123,7 +168,7 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County. 
       <p class="notice"><strong>Rubicon Electric is not affiliated with the original installer.</strong> We are an independent electrical contractor.</p>
       <div class="button-group">
         <a class="button" href="solar-service.html#orphaned">What we can still do</a>
-        <a class="button button-on-dark" href="tel:{{ site.phone }}">Call {{ site.phone }}</a>
+        <a class="button button-on-dark" href="tel:{{ site.telephone }}">Call {{ site.phone }}</a>
       </div>
     </div>
     <img src="assets/images/work/solaredge-inverters-800.jpg" srcset="assets/images/work/solaredge-inverters-800.jpg 800w, assets/images/work/solaredge-inverters.jpg 1600w" sizes="(min-width: 900px) 28rem, 100vw" alt="SolarEdge inverters mounted on an exterior wall" width="800" height="600" loading="lazy" decoding="async">
@@ -140,7 +185,7 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County. 
         <ul class="checklist">
           <li>The power bill jumped, or the system is making less than it used to</li>
           <li>A red or blinking fault light, an error code, or a blank inverter screen</li>
-          <li>The monitoring app is offline, stopped reporting, or shows dead panels or microinverters</li>
+          <li>The solar app is offline, stopped reporting, or shows dead panels or microinverters</li>
           <li>The battery is not charging, drains fast, or does not switch over in an outage</li>
           <li>A solar or battery breaker keeps tripping, or the equipment buzzes or runs hot</li>
           <li>The original installer is gone and nobody has checked the system since</li>
@@ -184,25 +229,21 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County. 
   </div>
 </section>
 
-<section class="brands">
-  <div class="wrap">
-    <p class="eyebrow" style="color:#E7F0EF">Equipment we work on</p>
-    <p class="brand-line">SolarEdge · Enphase · APsystems · Fronius · SMA · Tesla Powerwall · Franklin · LG Chem · Generac · Rehlko (Kohler)</p>
-    <p>We're certified for Tesla, Enphase, and SolarEdge, and we service many other brands too, including Fronius, APsystems, Generac, and Kohler. We've completed Rehlko (Kohler) installer and warranty training.</p>
-  </div>
-</section>
+{% include brands.html %}
 
 <section class="section">
   <div class="wrap">
     <h2>How a service call works</h2>
     <ol class="steps">
-      <li>Call or text {{ site.phone }}, or send the form. When you call or text, you reach the owner, not a call center. A photo of the inverter screen, the generator controller, or the panel helps.</li>
+      <li>Call or text {{ site.phone }}, or send the form. Kim answers the phone and texts himself. A photo of the inverter screen, the generator controller, or the panel helps.</li>
       <li>You'll get a call or text back the same day. We tell you what we see and what the job would take.</li>
       <li>We come out, find the fault, and explain the estimate before we start. If a repair is enough, we say so.</li>
       <li>If the job needs a permit, we pull it with the local building department. A small repair often does not need one.</li>
     </ol>
   </div>
 </section>
+
+{% include job-stories.html %}
 
 {% if site.data.recent-work.size > 0 %}
 <section class="section section-tight">
@@ -219,7 +260,6 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County. 
       </figure>
       {% endfor %}
     </div>
-    <p class="placeholder">[JOB STORY: town / problem / fix, owner to supply]</p>
   </div>
 </section>
 {% endif %}
@@ -258,12 +298,14 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County. 
   </div>
 </section>
 
-<section class="section area">
+<section class="section area" id="travel">
   <div class="wrap area-grid">
     <img src="assets/images/service-area.jpg" alt="Map of the region around Sacramento, Placerville, Folsom, and Grass Valley">
     <div>
       <h2>Where we work</h2>
       <p>We're based in Shingle Springs. We work around Placerville, Cameron Park, El Dorado Hills, Diamond Springs, and Folsom, and we also take calls from Rescue, Sacramento, Elk Grove, South Lake Tahoe, and Grass Valley.</p>
+      <p>Travel from Shingle Springs is free within 30 miles. From 30 to 45 miles is +$75. From 45 to 60 miles is +$150. Over 60 miles is quoted per job.</p>
+      <p id="payment">Card payments carry a 3% fee. Cash, check, and ACH do not.</p>
       <p>A lot of this work is on wells, long trenches, and houses that sit through PG&amp;E shutoffs. If that sounds like your place, say so when you call.</p>
     </div>
   </div>
@@ -299,10 +341,12 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County. 
   <div class="wrap request-layout">
     <div class="request-aside">
       <h2>What's going on?</h2>
-      <p>When you call or text, you reach the owner, not a call center. Tell us what's going on. A photo of the error screen or the equipment helps. You'll get a call or text back the same day, and we explain the estimate before any work starts.</p>
-      <p><a href="tel:{{ site.phone }}">{{ site.phone }}</a><br>
+      <p>Kim answers the phone and texts himself. Tell us what's going on. A photo of the error screen or the equipment helps. You'll get a call or text back the same day, and we explain the estimate before any work starts.</p>
+      <p><a href="tel:{{ site.telephone }}">{{ site.phone }}</a><br>
+      <a href="sms:{{ site.telephone }}">Text {{ site.phone }}</a><br>
       <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
       <p>{{ site.street }}<br>{{ site.city }}, {{ site.region }} {{ site.postal }}</p>
+      <p><a class="button" href="{{ site.lead_form }}" target="_blank" rel="noopener">Book</a></p>
     </div>
     <div class="lead-form">
       <!--Start of Housecallpro Lead Capture code-->

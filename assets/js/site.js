@@ -30,6 +30,16 @@
     }
   });
 
+  function scrollToHash() {
+    var id = (location.hash || "").replace(/^#/, "");
+    if (!id) return;
+    var target = document.getElementById(id);
+    if (target) target.scrollIntoView();
+  }
+
+  window.addEventListener("load", scrollToHash);
+  window.addEventListener("hashchange", scrollToHash);
+
   if (banner && dismiss) {
     try {
       if (localStorage.getItem("rubicon-season-banner") === "off") banner.hidden = true;

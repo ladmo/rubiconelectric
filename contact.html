@@ -6,11 +6,13 @@ description: "Contact Rubicon Electric in Shingle Springs, CA. Call (530) 620-51
 <header class="page-hero">
   <div class="wrap">
     <p class="eyebrow">Shingle Springs</p>
-    <h1>Call, text, or send it over</h1>
-    <p>When you call or text, you reach the owner, not a call center. You'll get a call or text back the same day. A photo of the equipment or the error screen helps.</p>
+    <h1>Call, text, or book</h1>
+    <p>Kim answers the phone and texts himself. You'll get a call or text back the same day. A photo of the equipment or the error screen helps.</p>
     <div class="button-group">
-      <a class="button" href="tel:{{ site.phone }}">{{ site.phone }}</a>
+      <a class="button" href="tel:{{ site.telephone }}">{{ site.phone }}</a>
+      <a class="button button-ghost" href="sms:{{ site.telephone }}">Text {{ site.phone }}</a>
       <a class="button button-ghost" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a class="button" href="{{ site.lead_form }}" target="_blank" rel="noopener">Book</a>
     </div>
   </div>
 </header>
@@ -22,9 +24,10 @@ description: "Contact Rubicon Electric in Shingle Springs, CA. Call (530) 620-51
       <p>Tell us what the system is doing. If you can, text a photo of the inverter, the generator controller, or the panel. You'll get a call or text back the same day, and we explain the estimate before any work starts.</p>
       <p>{{ site.street }}<br>{{ site.city }}, {{ site.region }} {{ site.postal }}</p>
       <p>C-10 license #{{ site.license }}</p>
+      <p>Travel from Shingle Springs is free within 30 miles, +$75 from 30 to 45 miles, and +$150 from 45 to 60 miles. Over 60 miles is quoted per job.</p>
+      <p>Card payments carry a 3% fee. Cash, check, and ACH do not.</p>
     </div>
     <div class="lead-form">
-      <p id="estimate-summary" class="estimate-summary" hidden></p>
       <!--Start of Housecallpro Lead Capture code-->
       <script async src="https://online-booking.housecallpro.com/script.js?token=a85bc3d53cf04b06af5f27fe97f8c19e&orgName=Rubicon-Electric-Inc"> </script>
       <iframe style="border: none; width: 100%; min-height: 32rem;" id="hcp-lead-iframe" title="Service request form" src="https://book.housecallpro.com/lead-form/Rubicon-Electric-Inc/a85bc3d53cf04b06af5f27fe97f8c19e"></iframe>
@@ -32,4 +35,3 @@ description: "Contact Rubicon Electric in Shingle Springs, CA. Call (530) 620-51
     </div>
   </div>
 </section>
-<script src="assets/js/cleaning-estimate.js"></script>

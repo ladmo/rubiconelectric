@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Solar Repair and Service
-description: "Solar and battery repair in Shingle Springs. Tesla, Enphase, and SolarEdge certified. C-10 license #1128334."
+description: "Solar and battery repair in Shingle Springs. C-10 license #1128334. We service Tesla, Enphase, SolarEdge, SMA, Franklin, LG Chem, and Fronius."
 ---
 
 <header class="page-hero">
@@ -9,10 +9,10 @@ description: "Solar and battery repair in Shingle Springs. Tesla, Enphase, and S
     <div>
       <p class="eyebrow">Solar and batteries</p>
       <h1>Solar repair and service</h1>
-      <p>The solar app stopped reporting. The inverter screen is blank. The installer went out of business and nobody has been back since. We can come look. We're certified for Tesla, Enphase, and SolarEdge, and we service many other brands too, including Fronius and APsystems. A repair is often enough. C-10 license #{{ site.license }}.</p>
+      <p>The solar app stopped reporting. The inverter screen is blank. The installer went out of business and nobody has been back since. We can come look. We're a licensed C-10 electrical contractor, not a handyman. A repair is often enough. C-10 license #{{ site.license }}.</p>
       <div class="button-group">
-        <a class="button" href="contact.html#request-service">Send it over</a>
-        <a class="button button-ghost" href="tel:{{ site.phone }}">Call {{ site.phone }}</a>
+        <a class="button" href="{{ site.lead_form }}" target="_blank" rel="noopener">Book</a>
+        <a class="button button-ghost" href="tel:{{ site.telephone }}">Call {{ site.phone }}</a>
       </div>
     </div>
     <img src="assets/images/work/solaredge-inverters.jpg" srcset="assets/images/work/solaredge-inverters-800.jpg 800w, assets/images/work/solaredge-inverters.jpg 1600w" sizes="(min-width: 900px) 28rem, 100vw" alt="SolarEdge inverters mounted on an exterior wall" width="1600" height="1200">
@@ -25,12 +25,12 @@ description: "Solar and battery repair in Shingle Springs. Tesla, Enphase, and S
     <ul class="checklist">
       <li>The power bill jumped, or the system is making less than it used to</li>
       <li>A red or blinking fault light, an error code, or a blank inverter screen</li>
-      <li>The monitoring app is offline, stopped reporting, or shows dead panels or microinverters</li>
+      <li>The solar app is offline, stopped reporting, or shows dead panels or microinverters</li>
       <li>The battery is not charging, drains fast, or does not switch over in an outage</li>
       <li>A solar or battery breaker keeps tripping, or the equipment buzzes or runs hot</li>
       <li>The original installer is gone and nobody has checked the system since</li>
     </ul>
-    <p>If you notice any of these, call us or send a photo of the screen. You'll get a call or text back the same day.</p>
+    <p>If you notice any of these, call us or send a photo of the screen. You'll get a call or text back the same day. Solar service / troubleshooting starts at $345. Powerwall installs are a free quote. See the <a href="services.html#prices">price menu</a>.</p>
 
     <h2 id="orphaned">If the installer is gone</h2>
     <p>Installer gone out of business? We'll take it from here. If the company that put the system in stopped answering, we can still work on it.</p>
@@ -42,41 +42,35 @@ description: "Solar and battery repair in Shingle Springs. Tesla, Enphase, and S
         <ul>
           <li>Systems that are down or not producing</li>
           <li>Inverter and microinverter swaps, including SolarEdge</li>
-          <li>Monitoring that went offline, including SolarEdge</li>
+          <li>A solar app that went offline, including SolarEdge</li>
           <li>Batteries that will not charge or will not carry the house</li>
           <li>Tesla Powerwall 3 with a Backup Switch</li>
           <li>Powerwall warranty replacements</li>
           <li>A check of a system that has not been looked at in a while</li>
           <li>Panel cleaning</li>
         </ul>
-        <p>A repair is often enough. We look at the inverter, the monitoring, and the battery before we talk about replacing equipment.</p>
+        <p>A repair is often enough. We look at the inverter, the solar app, and the battery before we talk about replacing equipment.</p>
       </div>
       <img src="assets/images/powerwall.jpg" alt="Tesla Powerwall">
     </div>
 
-    <h2>Credentials for this work</h2>
-    <ul class="cred-list">
-      <li><strong>Tesla certified.</strong> Powerwall and Tesla energy, including warranty replacements.</li>
-      <li><strong>Enphase certified.</strong> Microinverters and Enphase monitoring.</li>
-      <li><strong>SolarEdge certified.</strong> SolarEdge inverters and monitoring.</li>
-    </ul>
-
-    <h2>Systems we service</h2>
-    <p class="brand-plain">Enphase, SolarEdge, SMA, Fronius, APsystems, Tesla Powerwall, Franklin, LG Chem.</p>
-    <p>We're certified for Tesla, Enphase, and SolarEdge, and we service many other brands too, including Fronius, APsystems, SMA, Franklin, and LG Chem.</p>
+    <h2>We service and repair the following brands</h2>
+    <p class="brand-plain">Tesla, Tesla Powerwall, Enphase, SolarEdge, SMA, Fronius, APsystems, Franklin, LG Chem.</p>
+    <p><a href="brands.html">See the full brand list</a>.</p>
 
     <section id="commercial">
       <h2>Commercial solar service</h2>
-      <p>We work on solar at farms, wineries, churches, shops, and offices. That means checking the system, finding the fault, repairing the inverter, and coming back for maintenance.</p>
+      <p>We work on solar at farms, wineries, churches, shops, and offices. That means checking the system, finding the fault, repairing the inverter, and coming back when you ask us to look at it again.</p>
       <p>For tenant improvements and other light commercial electrical work, see <a href="general-electrical.html#light-commercial">general electrical</a>.</p>
     </section>
 
-    <p class="placeholder">[JOB STORY: town / problem / fix, owner to supply]</p>
-
     <h2>Call or email</h2>
     <div class="button-group">
-      <a class="button" href="tel:{{ site.phone }}">{{ site.phone }}</a>
+      <a class="button" href="tel:{{ site.telephone }}">{{ site.phone }}</a>
       <a class="button button-ghost" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a class="button" href="{{ site.lead_form }}" target="_blank" rel="noopener">Book</a>
     </div>
   </div>
 </section>
+
+{% include job-stories.html %}

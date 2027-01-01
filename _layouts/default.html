@@ -17,8 +17,8 @@
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:site_name" content="{{ site.legal_name | escape }}">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="{{ '/assets/images/logo.png' | absolute_url }}">
-  <meta property="og:image:alt" content="{{ site.name | escape }}">
+  <meta property="og:image" content="{{ '/assets/images/work/hero-solar-roof-array.jpg' | absolute_url }}">
+  <meta property="og:image:alt" content="Rooftop solar array, El Dorado County">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,6 +47,14 @@
       }{% unless forloop.last %},{% endunless %}
       {% endfor %}
     ],
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "license",
+        "name": "California C-10 Electrical Contractor",
+        "identifier": {{ site.license | jsonify }}
+      }
+    ],
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Electrical services",
@@ -70,6 +78,7 @@
     gtag('js', new Date());
     gtag('config', 'G-T6V59ZC1NZ');
   </script>
+  <link rel="stylesheet" href="assets/css/fonts.css">
   <link rel="stylesheet" href="assets/css/index.css">
 </head>
 <body>

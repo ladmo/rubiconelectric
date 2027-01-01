@@ -1,0 +1,45 @@
+---
+layout: default
+title: Services and prices
+description: "Starting-at prices for electrical, solar, generator, and EV charger work from Rubicon Electric in Shingle Springs. C-10 license #1128334."
+---
+<header class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Shingle Springs</p>
+    <h1>Services and starting-at prices</h1>
+    <p>We're a licensed C-10 electrical contractor (CSLB #{{ site.license }}), not a handyman. These prices are starting points. The final price depends on the job.</p>
+    <div class="button-group">
+      <a class="button" href="tel:{{ site.telephone }}">Call {{ site.phone }}</a>
+      <a class="button button-ghost" href="sms:{{ site.telephone }}">Text {{ site.phone }}</a>
+      <a class="button" href="{{ site.lead_form }}" target="_blank" rel="noopener">Book</a>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="prices">
+  <div class="wrap">
+    <h2>Price menu</h2>
+    {% include price-menu.html %}
+    <div class="button-group">
+      <a class="button" href="{{ site.lead_form }}" target="_blank" rel="noopener">Request a quote</a>
+      <a class="button button-ghost" href="solar-panel-cleaning.html">Solar panel cleaning details</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="travel">
+  <div class="wrap prose">
+    <h2>Travel from Shingle Springs</h2>
+    <ul>
+      <li>Within 30 miles: free</li>
+      <li>30 to 45 miles: +$75</li>
+      <li>45 to 60 miles: +$150</li>
+      <li>Over 60 miles: quoted per job</li>
+    </ul>
+
+    <h2 id="payment">Payment</h2>
+    <p>Card payments carry a 3% fee. Cash, check, and ACH do not.</p>
+  </div>
+</section>
+
+{% include brands.html %}
