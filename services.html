@@ -1,13 +1,13 @@
 ---
 layout: default
-title: Services and prices
-description: "Starting-at prices for electrical, solar, generator, and EV charger work from Rubicon Electric in Shingle Springs. C-10 license #1128334."
+title: Services
+description: "Electrical, solar, generator, and EV charger services from Rubicon Electric in Shingle Springs. Call or text for a free estimate. C-10 license #1128334."
 ---
 <header class="page-hero">
   <div class="wrap">
     <p class="eyebrow">Shingle Springs</p>
-    <h1>Services and starting-at prices</h1>
-    <p>We're a licensed C-10 electrical contractor (CSLB #{{ site.license }}), not a handyman. These prices are starting points. The final price depends on the job.</p>
+    <h1>Services</h1>
+    <p>We're a licensed C-10 electrical contractor (CSLB #{{ site.license }}), not a handyman. Call or text for a free estimate.</p>
     <div class="button-group">
       <a class="button" href="tel:{{ site.telephone }}">Call {{ site.phone }}</a>
       <a class="button button-ghost" href="sms:{{ site.telephone }}">Text {{ site.phone }}</a>
@@ -16,13 +16,37 @@ description: "Starting-at prices for electrical, solar, generator, and EV charge
   </div>
 </header>
 
-<section class="section" id="prices">
-  <div class="wrap">
-    <h2>Price menu</h2>
-    {% include price-menu.html %}
+<section class="section" id="services">
+  <div class="wrap prose">
+    <h2>What we do</h2>
+    <ul>
+      <li><a href="solar-service.html">Solar service and troubleshooting</a></li>
+      <li><a href="solar-service.html#help">Battery storage and Powerwall installs</a></li>
+      <li><a href="solar-panel-cleaning.html">Solar panel cleaning</a></li>
+      <li><a href="ev-chargers.html">EV charger install and like-for-like swap</a></li>
+      <li><a href="panel-upgrades.html">200A panel upgrade</a></li>
+      <li><a href="generator-service.html">Standby generator electrical installation</a></li>
+      <li><a href="generator-service.html">Generator inlet and interlock</a></li>
+      <li><a href="generator-service.html">Generator service and repair</a></li>
+      <li><a href="general-electrical.html">Add or replace an outlet</a></li>
+      <li><a href="general-electrical.html">Dedicated circuit</a></li>
+      <li><a href="general-electrical.html">Ceiling fan or light fixture replacement</a></li>
+      <li><a href="general-electrical.html">Recessed lights</a></li>
+      <li><a href="general-electrical.html">Spa / hot tub circuit</a></li>
+      <li><a href="remodels.html">Remodel wiring</a></li>
+    </ul>
+
+    <h2>Service call</h2>
+    <p>A service call is $195, covering the trip and the first 30 minutes.</p>
+
+    <h2>Solar panel cleaning</h2>
+    <p>Solar panel cleaning starts from $375, with a system checkup and photos. Add-ons and the estimate calculator are on the <a href="solar-panel-cleaning.html">cleaning page</a>.</p>
+
+    <h2>Call or text for a free estimate</h2>
     <div class="button-group">
-      <a class="button" href="{{ site.lead_form }}" target="_blank" rel="noopener">Request a quote</a>
-      <a class="button button-ghost" href="solar-panel-cleaning.html">Solar panel cleaning details</a>
+      <a class="button" href="tel:{{ site.telephone }}">Call {{ site.phone }}</a>
+      <a class="button button-ghost" href="sms:{{ site.telephone }}">Text {{ site.phone }}</a>
+      <a class="button" href="{{ site.lead_form }}" target="_blank" rel="noopener">Book</a>
     </div>
   </div>
 </section>

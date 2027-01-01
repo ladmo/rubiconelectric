@@ -275,15 +275,49 @@ a:hover { color: var(--rust-ink); }
   cursor: pointer;
 }
 
-.desk-hero {
-  padding: 2.4rem 0 1.2rem;
+.hero-bleed {
+  position: relative;
+  min-height: min(78vh, 42rem);
+  display: grid;
+  align-items: end;
+  background:
+    url("../images/work/hero-solar-roof-array.jpg") center 42% / cover no-repeat,
+    var(--green-deep);
 }
 
-.desk-hero-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 2rem;
-  align-items: end;
+.hero-bleed img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  box-shadow: none;
+  aspect-ratio: auto;
+}
+
+.hero-sign {
+  position: relative;
+  z-index: 1;
+  width: min(38rem, calc(100% - 2rem));
+  margin: 0 0 2.2rem max(1rem, calc((100% - var(--max)) / 2));
+  background: var(--paper);
+  border: 3px solid var(--green);
+  box-shadow: 8px 8px 0 var(--rust);
+  padding: 1.35rem 1.4rem 1.45rem;
+}
+
+.kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rust-ink);
+}
+
+.hero-sign .lede {
+  font-size: 1.12rem;
 }
 
 .eyebrow {
@@ -318,7 +352,7 @@ a:hover { color: var(--rust-ink); }
 }
 
 .chooser {
-  padding: 0.5rem 0 2.5rem;
+  padding: 2.2rem 0 2.5rem;
 }
 
 .chooser-list {
@@ -915,7 +949,6 @@ blockquote {
 }
 
 @media screen and (max-width: 980px) {
-  .desk-hero-grid,
   .orphan-grid,
   .page-hero-grid,
   .request-layout,
@@ -937,6 +970,30 @@ blockquote {
 
 @media screen and (max-width: 899px) {
   [id] { scroll-margin-top: 7rem; }
+
+  .hero-bleed {
+    min-height: 0;
+    display: block;
+    background: var(--paper);
+  }
+
+  .hero-bleed img {
+    position: relative;
+    inset: auto;
+    height: 12.75rem;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+
+  .hero-sign {
+    width: calc(100% - 1.4rem);
+    margin: -1.4rem 0.7rem 1.1rem;
+    padding: 1rem 1rem 1.05rem;
+    box-shadow: 5px 5px 0 var(--rust);
+  }
+
+  .hero-sign h1 { font-size: 1.7rem; }
+  .hero-sign .lede { font-size: 1rem; }
 
   .nav-toggle {
     display: inline-flex;
@@ -980,8 +1037,6 @@ blockquote {
   .chooser-go { display: none; }
 
   .logo img { width: 8rem; }
-
-  .desk-hero figure { display: none; }
 
   .button-group { flex-direction: column; align-items: stretch; }
 
