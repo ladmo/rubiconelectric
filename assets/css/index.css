@@ -345,6 +345,12 @@ a:hover { color: var(--rust-ink); }
   box-shadow: var(--shadow);
 }
 
+.page-hero img.hero-full {
+  aspect-ratio: 1600 / 1455;
+  object-fit: cover;
+  object-position: center 58%;
+}
+
 .hero-photo-caption {
   margin: 0.45rem 0 0;
   font-size: 0.88rem;
@@ -362,6 +368,10 @@ a:hover { color: var(--rust-ink); }
   margin: 1.1rem 0 0;
   padding: 0;
   list-style: none;
+}
+
+#services h3 {
+  margin-top: 1.4rem;
 }
 
 .chooser-list a {
@@ -456,7 +466,7 @@ a:hover { color: var(--rust-ink); }
 }
 
 .notice {
-  margin: 1rem 0 0;
+  margin: 1rem 0 1.1rem;
   padding: 0.9rem 1rem;
   background: rgba(182, 98, 60, 0.18);
   border-left: 4px solid var(--rust);
@@ -566,7 +576,7 @@ a:hover { color: var(--rust-ink); }
 
 .work-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.8rem;
 }
 
@@ -735,9 +745,19 @@ a:hover { color: var(--rust-ink); }
 
 .with-photo {
   display: grid;
-  grid-template-columns: 1fr 16rem;
+  grid-template-columns: minmax(0, 1fr) 16rem;
   gap: 1.25rem;
   align-items: start;
+  margin-top: 1.25rem;
+}
+
+.with-photo h2 {
+  margin-top: 0;
+}
+
+.with-photo img {
+  width: 100%;
+  height: auto;
 }
 
 .story-block + .story-block { margin-top: 1.6rem; }
@@ -746,6 +766,16 @@ a:hover { color: var(--rust-ink); }
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
+  box-shadow: var(--shadow);
+}
+
+.job-photo {
+  margin: 1.2rem 0 1.4rem;
+}
+
+.job-photo img {
+  width: 100%;
+  height: auto;
   box-shadow: var(--shadow);
 }
 
@@ -1040,7 +1070,9 @@ blockquote {
 
   .button-group { flex-direction: column; align-items: stretch; }
 
-  .page-hero .button-group { margin-bottom: 4.8rem; }
+  .page-hero .button-group { margin-bottom: 1rem; }
+
+  .page-hero-grid img { margin-top: 0.2rem; }
 
   .mobile-cta {
     position: fixed;

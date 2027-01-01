@@ -231,7 +231,7 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County. 
       {% for item in site.data.recent-work %}
       <figure class="work-card">
         {% if item.image %}
-        <img src="assets/images/work/{{ item.image | replace: '.jpg', '-800.jpg' }}" srcset="assets/images/work/{{ item.image | replace: '.jpg', '-800.jpg' }} 800w, assets/images/work/{{ item.image }} 1600w" sizes="(max-width: 700px) 92vw, (max-width: 980px) 46vw, 16rem" alt="{{ item.alt }}" width="800" height="600" loading="lazy" decoding="async">
+        <img src="assets/images/{% if item.path == 'images' %}{{ item.image }}{% else %}work/{{ item.image | replace: '.jpg', '-800.jpg' }}{% endif %}" alt="{{ item.alt }}" width="{{ item.width | default: 800 }}" height="{{ item.height | default: 600 }}" loading="lazy" decoding="async">
         {% endif %}
         <figcaption>{{ item.caption }}</figcaption>
       </figure>
