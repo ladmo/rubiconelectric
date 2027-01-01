@@ -1,26 +1,39 @@
-<header>
-  <div class="header">
-    <div class="logo">
-      <a href="index.html"><img src="assets/images/logo.png" alt="{{ site.name }} - Home"></a>
-      <span>Lic. {{ site.license }}</span>
-    </div>
-    
-    <aside class="contact-info" vocab="https://schema.org" typeof="Organization">
-      <span class="sr-only" property="name">{{ site.name }}</span>
-      
-      <a class="button" href="tel:{{ site.phone }}" property="telephone">
-        <img role="presentation" src="assets/icons/phone.svg" alt="Phone"><span class="label">{{ site.phone }}</span>
-      </a>
-      
-      <a class="button" href="mailto:{{ site.email }}" property="email">
-        <img role="presentation" src="assets/icons/email.svg" alt="Email"><span class="label">{{ site.email }}</span>
-      </a>
-    </aside>
+<div class="desk-bar">
+  <div class="wrap desk-bar-inner">
+    <p>Shingle Springs</p>
+    <p class="desk-bar-note">Licensed electrical contractor · CSLB #{{ site.license }}</p>
+    <a href="tel:{{ site.telephone }}">{{ site.phone }}</a>
   </div>
-  <nav>
-    <a href="index.html" class="desktop-only">Home</a>
-    <a href="certs-systems.html">Certs & Systems</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </nav>
+</div>
+
+<header class="site-header">
+  <div class="shop-rule" aria-hidden="true"></div>
+  <div class="wrap header-bar">
+    <a class="logo" href="index.html">
+      <img src="assets/images/logo.png" alt="{{ site.name }} home">
+    </a>
+
+    <div class="header-actions">
+      <a class="header-phone" href="tel:{{ site.telephone }}">{{ site.phone }}</a>
+      <a class="button" href="contact.html#request">Request a visit</a>
+    </div>
+
+    <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+      Menu
+    </button>
+
+    <nav id="site-nav" aria-label="Primary">
+      <a href="index.html#whats-going-on" {% if page.path == "index.html" %}aria-current="page"{% endif %}>What's going on?</a>
+      <a href="services.html" {% if page.path == "services.html" %}aria-current="page"{% endif %}>Services</a>
+      <a href="solar-service.html" {% if page.path == "solar-service.html" %}aria-current="page"{% endif %}>Solar and batteries</a>
+      <a href="solar-panel-cleaning.html" {% if page.path == "solar-panel-cleaning.html" %}aria-current="page"{% endif %}>Solar panel cleaning</a>
+      <a href="generator-service.html" {% if page.path == "generator-service.html" %}aria-current="page"{% endif %}>Generators</a>
+      <a href="panel-upgrades.html" {% if page.path == "panel-upgrades.html" %}aria-current="page"{% endif %}>Panels</a>
+      <a href="ev-chargers.html" {% if page.path == "ev-chargers.html" %}aria-current="page"{% endif %}>EV chargers</a>
+      <a href="general-electrical.html" {% if page.path == "general-electrical.html" or page.path == "remodels.html" %}aria-current="page"{% endif %}>Electrical</a>
+      <a href="about.html" {% if page.path == "about.html" %}aria-current="page"{% endif %}>About</a>
+      <a href="brands.html" {% if page.path == "brands.html" %}aria-current="page"{% endif %}>Brands</a>
+      <a href="contact.html" {% if page.path == "contact.html" %}aria-current="page"{% endif %}>Contact</a>
+    </nav>
+  </div>
 </header>

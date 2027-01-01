@@ -1,3 +1,39 @@
-<footer>
-  <p>&copy; {{ site.time | date: "%Y" }} {{ site.name }}</p>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-name">Rubicon Electric Inc</p>
+      <p>{{ site.street }}<br>{{ site.city }}, {{ site.region }} {{ site.postal }}</p>
+      <p>CSLB #{{ site.license }}</p>
+      <p>Locally owned in Shingle Springs.</p>
+    </div>
+    <div class="footer-links">
+      <p class="footer-name">If something is wrong</p>
+      <a href="solar-service.html">Solar not producing</a>
+      <a href="solar-panel-cleaning.html">Solar panel cleaning</a>
+      <a href="solar-service.html#help">Battery not backing up</a>
+      <a href="generator-service.html">Generator won't start</a>
+      <a href="panel-upgrades.html">Panel upgrade</a>
+      <a href="ev-chargers.html">EV charger</a>
+      <a href="general-electrical.html">Breaker that keeps tripping</a>
+      <a href="remodels.html">Remodel wiring</a>
+      <a href="services.html">Services</a>
+    </div>
+    <div class="footer-links">
+      <p class="footer-name">Reach us</p>
+      <a href="tel:{{ site.telephone }}">{{ site.phone }}</a>
+      <a href="sms:{{ site.telephone }}">Text {{ site.phone }}</a>
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a href="contact.html#request">Request a visit</a>
+      <a href="about.html">About</a>
+      <a href="brands.html">Brands we service</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="copyright">&copy; {{ site.time | date: "%Y" }} {{ site.legal_name }}</p>
+  </div>
 </footer>
+
+<div class="mobile-cta">
+  <a href="tel:{{ site.telephone }}">Call</a>
+  <a href="contact.html#request">Request a visit</a>
+</div>

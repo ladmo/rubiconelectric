@@ -1,4 +1,39 @@
 name: "Rubicon Electric"
+legal_name: "Rubicon Electric Inc"
 email: "kim@rubiconelectricinc.com"
 phone: "(530) 620-5191"
+telephone: "+1-530-620-5191"
 license: "1128334"
+street: "3558 Meder Road"
+city: "Shingle Springs"
+region: "CA"
+postal: "95682"
+url: "https://www.rubiconelectricinc.com"
+description: "Electrical contractor in Shingle Springs, El Dorado County. Solar and battery repair, panel upgrades, generators, EV chargers, and remodel wiring."
+lead_form: "https://book.housecallpro.com/lead-form/Rubicon-Electric-Inc/a85bc3d53cf04b06af5f27fe97f8c19e"
+services:
+  - Solar service and repair
+  - Solar panel cleaning
+  - Battery storage
+  - Electrical panel upgrades
+  - General electrical
+  - Remodel and builder wiring
+  - Generac and Kohler standby generator service
+  - EV charger installation
+  - Commercial solar service
+  - Light commercial electrical
+areas:
+  - Shingle Springs
+  - El Dorado County
+  - Placerville
+  - Cameron Park
+  - El Dorado Hills
+  - Diamond Springs
+  - Folsom
+  - Rescue
+  - Sacramento
+  - Elk Grove
+  - South Lake Tahoe
+  - Grass Valley
+exclude:
+  - weekly-posts
