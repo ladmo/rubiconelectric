@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Solar Repair and Service in Shingle Springs, CA
-description: "Solar and battery repair in Shingle Springs and El Dorado County, plus panel upgrades, generators, EV chargers and remodel wiring. Kim answers the phone himself."
+description: "Solar and battery repair in Shingle Springs and El Dorado County, plus panel upgrades, generators, EV chargers and remodel wiring."
 ---
 <aside class="season-banner" id="season-banner">
   <div class="wrap season-banner-inner">
@@ -26,7 +26,7 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County, 
 <section class="chooser" id="whats-going-on">
   <div class="wrap">
     <h2>What's going on?</h2>
-    <p class="lede">Pick the one that sounds like what's going on at your place. Kim answers the phone and texts himself, and you'll hear back the same day.</p>
+    <p class="lede">Pick the one that sounds like what's going on at your place. When you call or text, you get Kim, and you'll hear back the same day.</p>
     <ul class="chooser-list">
       <li>
         <a href="solar-service.html#signs">
@@ -95,7 +95,7 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County, 
     <ul class="chooser-list">
       <li><a href="solar-service.html"><span class="chooser-num">01</span><span><strong>Solar and batteries</strong><span class="hint">Repair, troubleshooting, and Powerwall installs.</span></span><span class="chooser-go">Solar</span></a></li>
       <li><a href="solar-panel-cleaning.html"><span class="chooser-num">02</span><span><strong>Solar panel cleaning</strong><span class="hint">Hand cleaning with a system checkup and photos.</span></span><span class="chooser-go">Cleaning</span></a></li>
-      <li><a href="panel-upgrades.html"><span class="chooser-num">03</span><span><strong>Panel upgrades</strong><span class="hint">200 amp upgrades and older panel replacements.</span></span><span class="chooser-go">Panels</span></a></li>
+      <li><a href="panel-upgrades.html"><span class="chooser-num">03</span><span><strong>Panel upgrades</strong><span class="hint">Service upgrades up to 400 amps and older panel replacements.</span></span><span class="chooser-go">Panels</span></a></li>
       <li><a href="generator-service.html"><span class="chooser-num">04</span><span><strong>Generators</strong><span class="hint">Standby service, installs, and portable hookups. Generator maintenance from $375.</span></span><span class="chooser-go">Generators</span></a></li>
       <li><a href="ev-chargers.html"><span class="chooser-num">05</span><span><strong>EV chargers</strong><span class="hint">New installs and like-for-like swaps.</span></span><span class="chooser-go">EV chargers</span></a></li>
       <li><a href="general-electrical.html"><span class="chooser-num">06</span><span><strong>House electrical</strong><span class="hint">Outlets, circuits, fans, lights, and spa circuits.</span></span><span class="chooser-go">Electrical</span></a></li>
@@ -104,7 +104,7 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County, 
     <div class="button-group">
       <a class="button" href="tel:{{ site.telephone }}">Call {{ site.phone }}</a>
       <a class="button button-ghost" href="sms:{{ site.telephone }}">Text {{ site.phone }}</a>
-      <a class="button" href="{{ site.lead_form }}" target="_blank" rel="noopener">Book</a>
+      <a class="button" href="contact.html#request">Request a visit</a>
     </div>
   </div>
 </section>
@@ -121,10 +121,9 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County, 
 <section class="owner-band" id="owner-story">
   <div class="wrap owner-grid">
     <div>
-      <p class="eyebrow">Owner on the phone</p>
+      <p class="eyebrow">Meet the owner</p>
       <h2>A local electrician who picks up</h2>
-      <p>I'm Kim Welch, and I own Rubicon Electric here in Shingle Springs. I answer the phone and texts myself. If you can text a photo of the inverter screen, the error code, or the panel, it helps us figure out what's going on before we head out. You'll hear back the same day.</p>
-      <p>When we come out, you get a licensed electrical contractor, not a handyman. We work on systems other companies installed, and if a repair will fix it, we'll tell you that instead of selling you something new.</p>
+      <p>I'm Kim Welch, and I own Rubicon Electric here in Shingle Springs. When you call or text, you get me. Not a call center, and not a salesperson. Tell me what's going on, and if you can, send a photo of the panel or the inverter screen so I know what I'm walking into. You'll hear back the same day.</p>
       <p><a href="about.html#owner-story">Read how I got here</a></p>
     </div>
     <img class="owner-photo" src="assets/images/work/solar-tracker-pines.jpg" srcset="assets/images/work/solar-tracker-pines-800.jpg 800w, assets/images/work/solar-tracker-pines.jpg 1600w" sizes="(min-width: 900px) 24rem, 100vw" alt="Solar tracker standing among pine trees" width="800" height="600" loading="lazy" decoding="async">
@@ -206,7 +205,7 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County, 
   <div class="wrap">
     <h2>How a service call works</h2>
     <ol class="steps">
-      <li>Call or text {{ site.phone }}, or send the form. Kim answers the phone and texts himself. A photo of the inverter screen, the generator controller, or the panel helps.</li>
+      <li>Call or text {{ site.phone }}, or send the form. When you call or text, you get Kim. A photo of the inverter screen, the generator controller, or the panel helps.</li>
       <li>You'll hear back the same day. We tell you what we see and what the job would take.</li>
       <li>We come out, find the fault, and explain the estimate before we start. If a repair is enough, we say so.</li>
       <li>If the job needs a permit, we pull it with the local building department. A small repair often doesn't need one.</li>
@@ -227,7 +226,6 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County, 
         {% if item.image %}
         <img src="assets/images/{% if item.path == 'images' %}{{ item.image }}{% else %}work/{{ item.image | replace: '.jpg', '-800.jpg' }}{% endif %}" alt="{{ item.alt }}" width="{{ item.width | default: 800 }}" height="{{ item.height | default: 600 }}" loading="lazy" decoding="async">
         {% endif %}
-        <figcaption>{{ item.caption }}</figcaption>
       </figure>
       {% endfor %}
     </div>
@@ -237,7 +235,7 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County, 
 
 <section class="section" id="reviews">
   <div class="wrap">
-    <h2><span class="stars" aria-hidden="true">★★★★★</span> 5.0 on Google, 7 reviews</h2>
+    <h2><span class="stars" aria-hidden="true">★★★★★</span> 5.0 on Google</h2>
     <div class="reviews">
       <blockquote class="review">
         <p><span class="stars" aria-label="5 out of 5 stars">★★★★★</span></p>
@@ -263,6 +261,16 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County, 
         <p><span class="stars" aria-label="5 out of 5 stars">★★★★★</span></p>
         <p>Kim is a great Vendor and easy to do Business with.</p>
         <footer>Jon N.</footer>
+      </blockquote>
+      <blockquote class="review">
+        <p><span class="stars" aria-label="5 out of 5 stars">★★★★★</span></p>
+        <p>I could not have more positive things to say. We had a long power outage that another company could not figure out. We called Kim and within minutes had the issue figured out, and stayed to make sure PGE fixed the program. He gave me follow up on the root cause of the outage and checked in to make sure everything is working. this is 100% the guy. Super knowledgable, responsive, honest. What else could you ask for. Highly, highly recommend</p>
+        <footer>Bryan S. on Google</footer>
+      </blockquote>
+      <blockquote class="review">
+        <p><span class="stars" aria-label="5 out of 5 stars">★★★★★</span></p>
+        <p>Amazing communication, fair pricing, exceptional service, honest and transparent. Definitely someone I can trust. Truly a diamond in the rough out here. I found my electrician!</p>
+        <footer>Lorax J. on Google</footer>
       </blockquote>
     </div>
     <p><a class="button" href="https://www.google.com/maps/place/Rubicon+Electric/@38.574177,-120.8699349,9z/data=!4m8!3m7!1s0x6ec81c2ad252af29:0x3072969025c3ecc4!8m2!3d38.574177!4d-120.8699349!9m1!1b1!16s%2Fg%2F11y_43_d45" target="_blank" rel="noopener">Read all reviews on Google</a></p>
@@ -312,12 +320,12 @@ description: "Solar and battery repair in Shingle Springs and El Dorado County, 
   <div class="wrap request-layout">
     <div class="request-aside">
       <h2>What's going on?</h2>
-      <p>Tell us what's going on. A photo of the error screen or the equipment helps. Kim answers the phone and texts himself, you'll hear back the same day, and we go over the estimate before any work starts.</p>
+      <p>Tell us what's going on. A photo of the error screen or the equipment helps. When you call or text, you get Kim, you'll hear back the same day, and we go over the estimate before any work starts.</p>
       <p><a href="tel:{{ site.telephone }}">{{ site.phone }}</a><br>
       <a href="sms:{{ site.telephone }}">Text {{ site.phone }}</a><br>
       <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
       <p>{{ site.street }}<br>{{ site.city }}, {{ site.region }} {{ site.postal }}</p>
-      <p><a class="button" href="{{ site.lead_form }}" target="_blank" rel="noopener">Book</a></p>
+      <p><a class="button" href="contact.html#request">Request a visit</a></p>
     </div>
     <div class="lead-form">
       <!--Start of Housecallpro Lead Capture code-->

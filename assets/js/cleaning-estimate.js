@@ -1,7 +1,6 @@
 (function () {
   var form = document.getElementById("cleaning-estimate");
   var result = document.getElementById("estimate-result");
-  var leadForm = "https://book.housecallpro.com/lead-form/Rubicon-Electric-Inc/a85bc3d53cf04b06af5f27fe97f8c19e";
 
   function money(amount) {
     return "$" + amount.toLocaleString("en-US");
@@ -29,7 +28,7 @@
   }
 
   function priceVisit(panels, story, planes, steep) {
-    var lines = [{ label: "Cleaning and photo-documented system checkup", amount: 375 }];
+    var lines = [{ label: "Cleaning and system checkup with photos", amount: 375 }];
     var extraPanels = Math.max(0, panels - 15);
     if (extraPanels) {
       lines.push({ label: "Each panel over 15 (" + extraPanels + ")", amount: extraPanels * 10 });
@@ -51,16 +50,39 @@
     return { lines: lines, total: total };
   }
 
+  function estimateBody(panels, story, planes, steep, total) {
+    var storyLabel = story === "two" ? "two" : "single";
+    var steepLabel = steep ? "steep" : "not steep";
+    return "Hi Kim, I got a cleaning estimate on your site: " + panels + " panels, " + storyLabel + "-story, " + planes + " roof planes, " + steepLabel + ". Estimate " + money(total) + ".";
+  }
+
+  function isIOS() {
+    var ua = navigator.userAgent || "";
+    return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+
+  function isAndroid() {
+    return /Android/i.test(navigator.userAgent || "");
+  }
+
+  function contactHref(body) {
+    var encoded = encodeURIComponent(body);
+    if (isIOS()) return "sms:+15306205191&body=" + encoded;
+    if (isAndroid()) return "sms:+15306205191?body=" + encoded;
+    return "mailto:kim@rubiconelectricinc.com?subject=" + encodeURIComponent("Solar cleaning estimate") + "&body=" + encoded;
+  }
+
   function hideResult() {
     if (!result) return;
     result.hidden = true;
     result.innerHTML = "";
   }
 
-  function renderResult(visit) {
+  function renderResult(visit, panels, story, planes, steep) {
     var rows = visit.lines.map(function (line) {
       return "<tr><th scope=\"row\">" + line.label + "</th><td>" + money(line.amount) + "</td></tr>";
     }).join("");
+    var body = estimateBody(panels, story, planes, steep, visit.total);
     result.hidden = false;
     result.innerHTML =
       "<h3>Your cleaning estimate</h3>" +
@@ -68,9 +90,8 @@
       "<tr class=\"estimate-total\"><th scope=\"row\">Estimate</th><td>" + money(visit.total) + "</td></tr>" +
       "</tbody></table>" +
       "<p>This is an estimate. We'll confirm the final price when we see your system on site. Critter guards, if needed, are quoted separately.</p>" +
-      "<p>Ground mounts or anything unusual? Text us a photo at <a href=\"tel:+15306205191\">(530) 620-5191</a>.</p>" +
-      "<a class=\"button\" id=\"estimate-book\" href=\"" + leadForm + "\" target=\"_blank\" rel=\"noopener\">Book / Request this cleaning</a>" +
-      "<p class=\"book-note\">On the form, enter the panel count, stories, roof planes, and whether the roof is steep in the question field.</p>";
+      "<p>Look about right? Tap below to text me this estimate, and attach a photo of your panels if you can.</p>" +
+      "<a class=\"button\" id=\"estimate-text\" href=\"" + contactHref(body) + "\">Text me this estimate</a>";
   }
 
   if (form && result) {
@@ -78,26 +99,13 @@
       event.preventDefault();
       var panels = wholeNumber(form.panels.value);
       var planes = wholeNumber(form.planes.value);
-      var name = form.name.value.trim();
-      var phone = form.phone.value.trim();
-      var email = form.email.value.trim();
       var firstInvalid = null;
 
       setError("estimate-panels-error", panels ? "" : "Enter how many panels you have, at least 1.");
       setError("estimate-planes-error", planes ? "" : "Enter how many roof planes have panels, at least 1.");
-      setError("estimate-name-error", name ? "" : "Enter your name so we know who this estimate is for.");
-      setError("estimate-contact-error", phone || email ? "" : "Enter a phone number or an email so we can reach you.");
-      form.phone.setAttribute("aria-invalid", phone || email ? "false" : "true");
-      form.email.setAttribute("aria-invalid", phone || email ? "false" : "true");
-      if (phone || email) {
-        form.phone.removeAttribute("aria-invalid");
-        form.email.removeAttribute("aria-invalid");
-      }
 
       if (!panels) firstInvalid = form.panels;
       else if (!planes) firstInvalid = form.planes;
-      else if (!name) firstInvalid = form.name;
-      else if (!phone && !email) firstInvalid = form.phone;
 
       if (firstInvalid) {
         hideResult();
@@ -105,16 +113,19 @@
         return;
       }
 
-      var story = form.story.value === "two" ? "two" : "one";
+      var story = form.story.value === "two" ? "two" : "single";
       var steep = form.steep.value === "yes";
-      renderResult(priceVisit(panels, story, planes, steep));
+      renderResult(priceVisit(panels, story, planes, steep), panels, story, planes, steep);
       result.focus();
-      var book = document.getElementById("estimate-book");
-      if (book) book.scrollIntoView({ block: "center" });
+      var textLink = document.getElementById("estimate-text");
+      if (textLink) textLink.scrollIntoView({ block: "center" });
     });
 
     form.addEventListener("input", hideResult);
     form.addEventListener("change", hideResult);
     result.setAttribute("tabindex", "-1");
   }
+
+  window.rubiconEstimateContactHref = contactHref;
+  window.rubiconEstimateBody = estimateBody;
 })();
